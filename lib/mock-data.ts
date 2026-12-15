@@ -1,0 +1,467 @@
+// Structured to map 1:1 to a relational Laravel backend:
+// products / product_variations / categories / reviews / orders tables.
+
+export type Category = {
+  id: string;
+  name: string;
+  tagline: string;
+  image: string;
+};
+
+export type ProductVariation = {
+  id: number;
+  size: string;
+  color_name: string;
+  color_hex: string;
+  stock_quantity: number;
+};
+
+export type Product = {
+  id: number;
+  title: string;
+  description: string;
+  category_id: string;
+  images: string[];
+  price: number;
+  old_price?: number;
+  is_new?: boolean;
+  rating: number;
+  reviews_count: number;
+  specs: {
+    fabric: string;
+    care: string;
+    shipping: string;
+    origin: string;
+  };
+  variations: ProductVariation[];
+};
+
+export type Review = {
+  id: number;
+  product_id: number;
+  author: string;
+  rating: number;
+  comment: string;
+  date: string;
+};
+
+export type CartItem = {
+  id: string; // `${product_id}-${variation_id}`
+  product_id: number;
+  variation_id: number;
+  quantity: number;
+};
+
+export type OrderItem = {
+  product_id: number;
+  title: string;
+  image: string;
+  size: string;
+  color_name: string;
+  quantity: number;
+  unit_price: number;
+};
+
+export type ShippingInfo = {
+  full_name: string;
+  phone: string;
+  governorate: string;
+  address: string;
+};
+
+export type Order = {
+  id: string;
+  created_at: string;
+  items: OrderItem[];
+  subtotal: number;
+  discount: number;
+  shipping_cost: number;
+  total: number;
+  shipping_method: 'standard' | 'express';
+  payment_method: 'cod' | 'card';
+  shipping: ShippingInfo;
+  status: 'قيد المعالجة' | 'قيد التجهيز' | 'تم الشحن' | 'تم التوصيل';
+};
+
+export const SHIPPING_OPTIONS = {
+  standard: { label: 'توصيل قياسي', cost: 50, eta: '٣ - ٥ أيام عمل' },
+  express: { label: 'توصيل سريع', cost: 100, eta: 'خلال ٢٤ ساعة' },
+} as const;
+
+export const GOVERNORATES = [
+  'القاهرة',
+  'الجيزة',
+  'الإسكندرية',
+  'الدقهلية',
+  'الشرقية',
+  'المنوفية',
+  'القليوبية',
+  'الغربية',
+  'بورسعيد',
+  'السويس',
+  'أسيوط',
+  'أسوان',
+  'الأقصر',
+  'البحر الأحمر',
+];
+
+export const PROMO_CODES: Record<string, number> = {
+  JAWHARA10: 10,
+};
+
+export function formatPrice(amount: number): string {
+  return `${new Intl.NumberFormat('ar-EG').format(amount)} ج.م`;
+}
+
+export function formatNumber(n: number): string {
+  return new Intl.NumberFormat('ar-EG').format(n);
+}
+
+export function discountPercent(price: number, oldPrice?: number): number | null {
+  if (!oldPrice || oldPrice <= price) return null;
+  return Math.round(((oldPrice - price) / oldPrice) * 100);
+}
+
+export const categories: Category[] = [
+  {
+    id: 'accessories',
+    name: 'إكسسوارات ومجوهرات',
+    tagline: 'أساور، خواتم، حلقان وإكسسوارات شعر',
+    image:
+      'https://images.pexels.com/photos/4155254/pexels-photo-4155254.jpeg?auto=compress&cs=tinysrgb&w=800',
+  },
+  {
+    id: 'scarves',
+    name: 'طرح وشالات',
+    tagline: 'أقمشة حريرية ناعمة بلمسات راقية',
+    image:
+      'https://images.pexels.com/photos/33595151/pexels-photo-33595151.jpeg?auto=compress&cs=tinysrgb&w=800',
+  },
+  {
+    id: 'care',
+    name: 'عناية وعطور',
+    tagline: 'عطور ومخمريات وشموع بعبق فاخر',
+    image:
+      'https://images.pexels.com/photos/20591019/pexels-photo-20591019.jpeg?auto=compress&cs=tinysrgb&w=800',
+  },
+  {
+    id: 'home',
+    name: 'سليبر ومنتجات منزلية',
+    tagline: 'لمسات دافئة لمنزلك وراحتك',
+    image:
+      'https://images.pexels.com/photos/6632921/pexels-photo-6632921.jpeg?auto=compress&cs=tinysrgb&w=800',
+  },
+];
+
+const img = (id: string) =>
+  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=900`;
+
+export const products: Product[] = [
+  {
+    id: 1,
+    title: 'طقم أساور ذهبية متدلية',
+    description:
+      'أساور ذهبية بلمسة متدلية راقية تمنح معصمك حضوراً ناعماً، تصلح للإطلالات اليومية والمناسبات على حد سواء.',
+    category_id: 'accessories',
+    images: [img('16918130'), img('10828766')],
+    price: 850,
+    old_price: 1050,
+    rating: 4.9,
+    reviews_count: 34,
+    specs: {
+      fabric: 'مطلي بالذهب عيار ١٨ على نحاس نقي',
+      care: 'تُحفظ بعيداً عن العطر والماء، تُنظف بقطعة قماش ناعمة',
+      shipping: 'شحن خلال ٣ - ٥ أيام عمل لجميع المحافظات',
+      origin: 'تصميم حصري من الجوهرة',
+    },
+    variations: [
+      { id: 101, size: 'مقاس واحد', color_name: 'ذهبي', color_hex: '#D4AF6A', stock_quantity: 10 },
+      { id: 102, size: 'مقاس واحد', color_name: 'فضي', color_hex: '#C0C0C8', stock_quantity: 6 },
+      { id: 103, size: 'مقاس واحد', color_name: 'روز', color_hex: '#D8A48F', stock_quantity: 4 },
+    ],
+  },
+  {
+    id: 2,
+    title: 'خاتم أنيق بحجر زركون',
+    description:
+      'خاتم بتصميم بسيط وحجر زركون لامع يضيف لمسة براء وأنوثة لإطلالتك، متوفر بمقاسات متعددة.',
+    category_id: 'accessories',
+    images: [img('18092913'), img('25227840')],
+    price: 620,
+    is_new: true,
+    rating: 4.8,
+    reviews_count: 21,
+    specs: {
+      fabric: 'فضة إسترليني ٩٢٥ مع حجر زركون',
+      care: 'يُحفظ في علبة ناعمة بعيداً عن الرطوبة',
+      shipping: 'شحن خلال ٣ - ٥ أيام عمل',
+      origin: 'تصميم حصري من الجوهرة',
+    },
+    variations: [
+      { id: 201, size: '٥٤', color_name: 'فضي', color_hex: '#C0C0C8', stock_quantity: 5 },
+      { id: 202, size: '٥٦', color_name: 'فضي', color_hex: '#C0C0C8', stock_quantity: 8 },
+      { id: 203, size: '٥٨', color_name: 'ذهبي', color_hex: '#D4AF6A', stock_quantity: 3 },
+    ],
+  },
+  {
+    id: 3,
+    title: 'حلقان ذهبية متدلية',
+    description:
+      'حلقان بتصميم متدلٍّ ناعم يعكس الضوء بأناقة، اللمسة الأخيرة المثالية لإطلالتك.',
+    category_id: 'accessories',
+    images: [img('7419523'), img('4155254')],
+    price: 740,
+    rating: 4.7,
+    reviews_count: 15,
+    specs: {
+      fabric: 'مطلي بالذهب، مقاوم للتأكسد',
+      care: 'تُنظف بقطعة قماش جافة بعد الاستخدام',
+      shipping: 'شحن خلال ٣ - ٥ أيام عمل',
+      origin: 'تصميم حصري من الجوهرة',
+    },
+    variations: [
+      { id: 301, size: 'مقاس واحد', color_name: 'ذهبي', color_hex: '#D4AF6A', stock_quantity: 7 },
+      { id: 302, size: 'مقاس واحد', color_name: 'عاجي', color_hex: '#F0EAD8', stock_quantity: 0 },
+    ],
+  },
+  {
+    id: 4,
+    title: 'طقم إكسسوارات شعر',
+    description:
+      'طقم من إكسسوارات الشعر بألوان هادئة وتصاميم راقية، لإطلالة مرتبة بلمسة أنثوية مميزة.',
+    category_id: 'accessories',
+    images: [img('34786962'), img('38827891')],
+    price: 430,
+    old_price: 520,
+    rating: 4.6,
+    reviews_count: 18,
+    specs: {
+      fabric: 'خليط معادن خفيفة وأقمشة مخملية',
+      care: 'تُحفظ بعيداً عن الحرارة المرتفعة',
+      shipping: 'شحن خلال ٣ - ٥ أيام عمل',
+      origin: 'تجميعة حصرية من الجوهرة',
+    },
+    variations: [
+      { id: 401, size: 'مقاس واحد', color_name: 'بيج', color_hex: '#D6C5B3', stock_quantity: 12 },
+      { id: 402, size: 'مقاس واحد', color_name: 'أسود', color_hex: '#1C1917', stock_quantity: 9 },
+    ],
+  },
+  {
+    id: 5,
+    title: 'طرحة حرير سادة',
+    description:
+      'طرحة من الحرير الطبيعي الفاخر بملمس انسيابي ينسدل بنعومة، قطعة أساسية في خزانة كل أنيقة.',
+    category_id: 'scarves',
+    images: [img('27408060'), img('3582113')],
+    price: 560,
+    rating: 4.9,
+    reviews_count: 27,
+    specs: {
+      fabric: 'حرير طبيعي ١٠٠٪',
+      care: 'غسيل يدوي بماء بارد أو تنظيف جاف',
+      shipping: 'شحن خلال ٣ - ٥ أيام عمل',
+      origin: 'قصّة حصرية من الجوهرة',
+    },
+    variations: [
+      { id: 501, size: 'مقاس واحد', color_name: 'أسود', color_hex: '#1C1917', stock_quantity: 14 },
+      { id: 502, size: 'مقاس واحد', color_name: 'بيج', color_hex: '#D6C5B3', stock_quantity: 10 },
+      { id: 503, size: 'مقاس واحد', color_name: 'وردي فاتح', color_hex: '#E8C4C4', stock_quantity: 6 },
+    ],
+  },
+  {
+    id: 6,
+    title: 'شال مطرز فاخر',
+    description:
+      'شال بتفاصيل مطرزة يدوياً وحواف مصقولة، يمنح إطلالتك دفئاً وفخامة في الأمسيات الباردة.',
+    category_id: 'scarves',
+    images: [img('33595151'), img('8995783')],
+    price: 890,
+    is_new: true,
+    rating: 4.8,
+    reviews_count: 13,
+    specs: {
+      fabric: 'صوف ناعم مخلوط بتطريز يدوي',
+      care: 'تنظيف جاف فقط',
+      shipping: 'شحن خلال ٣ - ٥ أيام عمل',
+      origin: 'تصميم حصري من الجوهرة',
+    },
+    variations: [
+      { id: 601, size: 'مقاس واحد', color_name: 'كريمي', color_hex: '#F3EDE2', stock_quantity: 5 },
+      { id: 602, size: 'مقاس واحد', color_name: 'أخضر زيتوني', color_hex: '#5A5F3C', stock_quantity: 4 },
+    ],
+  },
+  {
+    id: 7,
+    title: 'طرحة مطبوعة عصرية',
+    description:
+      'طرحة بطبعة عصرية وألوان متدفقة تنسجم مع إطلالاتك اليومية، خفيفة التنفس وسهلة التنسيق.',
+    category_id: 'scarves',
+    images: [img('23092140'), img('10634555')],
+    price: 480,
+    old_price: 600,
+    rating: 4.7,
+    reviews_count: 22,
+    specs: {
+      fabric: 'قطن حريري خفيف',
+      care: 'غسيل يدوي بماء بارد، كي على حرارة منخفضة',
+      shipping: 'شحن خلال ٣ - ٥ أيام عمل',
+      origin: 'تصميم حصري من الجوهرة',
+    },
+    variations: [
+      { id: 701, size: 'مقاس واحد', color_name: 'أزرق سماوي', color_hex: '#9CB4D0', stock_quantity: 8 },
+      { id: 702, size: 'مقاس واحد', color_name: 'وردي', color_hex: '#E8C4C4', stock_quantity: 7 },
+      { id: 703, size: 'مقاس واحد', color_name: 'نبيتي', color_hex: '#7A3B45', stock_quantity: 0 },
+    ],
+  },
+  {
+    id: 8,
+    title: 'عطر شرقي فاخر',
+    description:
+      'عطر بتركيبة شرقية دافئة من العود والفانيليا والمسك، ثبات ممتاز يرافقك من الصباح حتى المساء.',
+    category_id: 'care',
+    images: [img('20591019'), img('20591026')],
+    price: 1250,
+    rating: 4.9,
+    reviews_count: 41,
+    specs: {
+      fabric: 'مياه عطرية بتركيز ٢٠٪ — عبق شرقي دافئ',
+      care: 'يُرشح من مسافة ١٥ سم، يُحفظ بعيداً عن الشمس',
+      shipping: 'شحن خلال ٣ - ٥ أيام عمل',
+      origin: 'تركيبة حصرية من الجوهرة',
+    },
+    variations: [
+      { id: 801, size: '١٠٠ مل', color_name: 'عنبري', color_hex: '#C9974B', stock_quantity: 9 },
+      { id: 802, size: '٥٠ مل', color_name: 'عنبري', color_hex: '#C9974B', stock_quantity: 12 },
+    ],
+  },
+  {
+    id: 9,
+    title: 'كريم جسم مخمري',
+    description:
+      'كريم جسم غني بزبدة الشيا وزيت الأرغان، يمنح بشرتك نعومة مخملية ورائحة دافئة تدوم.',
+    category_id: 'care',
+    images: [img('4202326'), img('4612149')],
+    price: 390,
+    old_price: 470,
+    rating: 4.7,
+    reviews_count: 19,
+    specs: {
+      fabric: 'زبدة شيا + زيت أرغان، خالٍ من البارابين',
+      care: 'يُستخدم على بشرة نظيفة بعد الاستحمام',
+      shipping: 'شحن خلال ٣ - ٥ أيام عمل',
+      origin: 'تركيبة حصرية من الجوهرة',
+    },
+    variations: [
+      { id: 901, size: '٢٠٠ مل', color_name: 'حليبي', color_hex: '#F3EDE2', stock_quantity: 15 },
+    ],
+  },
+  {
+    id: 10,
+    title: 'شمعة معطرة فاخرة',
+    description:
+      'شمعة صويا طبيعية برائحة دافئة من الفانيليا والتوابل، تصنع أجواءً هادئة في ركنك المفضل.',
+    category_id: 'care',
+    images: [img('37023121'), img('3944496')],
+    price: 350,
+    is_new: true,
+    rating: 4.8,
+    reviews_count: 11,
+    specs: {
+      fabric: 'شمع صويا طبيعي — مدة احتراق حتى ٤٥ ساعة',
+      care: 'تُقص فتيلة الشمعة قبل كل إضاءة',
+      shipping: 'شحن خلال ٣ - ٥ أيام عمل',
+      origin: 'صناعة يدوية حصرية للجوهرة',
+    },
+    variations: [
+      { id: 1001, size: 'مقاس واحد', color_name: 'عنبري', color_hex: '#C9974B', stock_quantity: 10 },
+      { id: 1002, size: 'مقاس واحد', color_name: 'أبيض ثلجي', color_hex: '#F5F2EC', stock_quantity: 8 },
+    ],
+  },
+  {
+    id: 11,
+    title: 'سليبر مخمل ناعم',
+    description:
+      'سليبر من المخمل الناعم بنعل مريح، رفيقك المثالي لأيام الراحة الدافئة في المنزل.',
+    category_id: 'home',
+    images: [img('6632921'), img('6862854')],
+    price: 290,
+    old_price: 380,
+    rating: 4.6,
+    reviews_count: 16,
+    specs: {
+      fabric: 'مخمل ناعم بنعل قطني مبطن',
+      care: 'غسيل يدوي بماء بارد، يجف في الظل',
+      shipping: 'شحن خلال ٣ - ٥ أيام عمل',
+      origin: 'تصميم حصري من الجوهرة',
+    },
+    variations: [
+      { id: 1101, size: 'S', color_name: 'بيج', color_hex: '#D6C5B3', stock_quantity: 6 },
+      { id: 1102, size: 'M', color_name: 'بيج', color_hex: '#D6C5B3', stock_quantity: 8 },
+      { id: 1103, size: 'L', color_name: 'رمادي', color_hex: '#8A8580', stock_quantity: 5 },
+    ],
+  },
+  {
+    id: 12,
+    title: 'طقم راحة منزلي',
+    description:
+      'طقم منزلي يجمع البطانية الناعمة والسليبر المريح، هدية مثالية أو معالج لنفسك في الأمسيات الهادئة.',
+    category_id: 'home',
+    images: [img('10625159'), img('40449262')],
+    price: 640,
+    rating: 4.7,
+    reviews_count: 9,
+    specs: {
+      fabric: 'بطانية قطنية مبطنة + سليبر مخمل',
+      care: 'غسيل آلي على برنامج ناعم',
+      shipping: 'شحن خلال ٣ - ٥ أيام عمل',
+      origin: 'تجميعة حصرية من الجوهرة',
+    },
+    variations: [
+      { id: 1201, size: 'مقاس واحد', color_name: 'كريمي', color_hex: '#F3EDE2', stock_quantity: 4 },
+      { id: 1202, size: 'مقاس واحد', color_name: 'بني كراميل', color_hex: '#A9744F', stock_quantity: 3 },
+    ],
+  },
+];
+
+export const reviews: Review[] = [
+  { id: 1, product_id: 1, author: 'سارة م.', rating: 5, comment: 'الأساور أجمل بكثير من الصور، لمعتها راقية مش مبالغ فيها. تستحق كل جنيه.', date: '٢٠٢٦-١١-١٤' },
+  { id: 2, product_id: 1, author: 'نور أحمد', rating: 5, comment: 'لبستها كل يوم من أسبوع ولازالت كأنها جديدة. الجودة ممتازة.', date: '٢٠٢٦-١٠-٣٠' },
+  { id: 3, product_id: 1, author: 'هدى ك.', rating: 4, comment: 'جميلة جداً، أتمنى يقدموا مقاسات أوسع للمعصم.', date: '٢٠٢٦-١٠-١٢' },
+  { id: 4, product_id: 2, author: 'منى س.', rating: 5, comment: 'الخاتم ناعم وأنيق، الحجر لامع ومقاسه مطابق تماماً.', date: '٢٠٢٦-١١-٢٢' },
+  { id: 5, product_id: 5, author: 'دينا ر.', rating: 5, comment: 'الحرير ناعم فعلاً ويسجد بشكل حلو على الوش. طلبت لونين.', date: '٢٠٢٦-١٢-٠١' },
+  { id: 6, product_id: 5, author: 'أمل ف.', rating: 4, comment: 'طرحة فخمة، بس كانت نفسني لون أغمق شوية.', date: '٢٠٢٦-١١-٠٨' },
+  { id: 7, product_id: 6, author: 'ياسمين ع.', rating: 5, comment: 'التطريز دقيق والشال دافي وتقيل بالشكل الفخم.', date: '٢٠٢٦-١١-١٩' },
+  { id: 8, product_id: 8, author: 'خديجة ب.', rating: 5, comment: 'عبق العطر راقي وثابت من الصباح للمساء. وصلني بتغليف هدية.', date: '٢٠٢٦-١٢-٠٣' },
+  { id: 9, product_id: 8, author: 'سلمى ط.', rating: 4, comment: 'ريحة حلوة جداً، أتمنى يوفروا حجم أكبر من ١٠٠ مل.', date: '٢٠٢٦-١١-٢٥' },
+  { id: 10, product_id: 9, author: 'ريم ن.', rating: 5, comment: 'الكريم مخملي على البشرة وريحته هادية. هعيد شراءه أكيد.', date: '٢٠٢٦-١٢-٠٥' },
+  { id: 11, product_id: 11, author: 'فاطمة ح.', rating: 4, comment: 'السليبر مريح ودافي، مقاسه مطابق للجدول.', date: '٢٠٢٦-١١-٢٨' },
+  { id: 12, product_id: 12, author: 'ليلى ع.', rating: 5, comment: 'الطقم جمل جداً والبطانية ناعمة. اشتريته هدية لأمي وعجبتها.', date: '٢٠٢٦-١٢-٠٢' },
+];
+
+export function getProduct(id: number): Product | undefined {
+  return products.find((p) => p.id === id);
+}
+
+export function getCategory(id: string): Category | undefined {
+  return categories.find((c) => c.id === id);
+}
+
+export function getProductReviews(productId: number): Review[] {
+  return reviews.filter((r) => r.product_id === productId);
+}
+
+export function uniqueSizes(list: Product[]): string[] {
+  const set = new Set<string>();
+  list.forEach((p) => p.variations.forEach((v) => set.add(v.size)));
+  return Array.from(set);
+}
+
+export function uniqueColors(list: Product[]): { name: string; hex: string }[] {
+  const map = new Map<string, string>();
+  list.forEach((p) =>
+    p.variations.forEach((v) => {
+      if (!map.has(v.color_name)) map.set(v.color_name, v.color_hex);
+    })
+  );
+  return Array.from(map, ([name, hex]) => ({ name, hex }));
+}
