@@ -19,13 +19,18 @@ export default function QuickViewModal({
   const [qty, setQty] = useState(1);
 
   useEffect(() => {
-    if (product) {
-      const firstAvailable =
-        product.variations.find((v) => v.stock_quantity > 0) ?? null;
-      setVariationId(firstAvailable ? firstAvailable.id : null);
-      setQty(1);
-    }
-  }, [product]);
+    if (!product) return;
+    const firstAvailable =
+      product.variations.find((v) => v.stock_quantity > 0) ?? null;
+    setVariationId(firstAvailable ? firstAvailable.id : null);
+    setQty(1);
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [onClose, product]);
 
   const variation = product?.variations.find((v) => v.id === variationId);
   const maxQty = variation?.stock_quantity ?? 0;
@@ -49,7 +54,8 @@ export default function QuickViewModal({
             className="grid max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl bg-ivory shadow-warm-lg sm:grid-cols-2"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
-            aria-label={product.title}
+            aria-modal="true"
+            aria-labelledby="quick-view-title"
           >
             <div className="relative aspect-[3/4] sm:aspect-auto">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -68,9 +74,12 @@ export default function QuickViewModal({
             </div>
 
             <div className="flex flex-col p-6">
-              <h2 className="font-cairo text-xl font-bold text-charcoal">
+              <h2 id="quick-view-title" className="font-cairo text-xl font-bold text-charcoal">
                 {product.title}
               </h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                {product.description}
+              </p>
               <div className="mt-2 flex items-center gap-1 text-sm">
                 <Star className="h-4 w-4 fill-champagne text-champagne" />
                 <span className="font-bold text-charcoal">
@@ -109,9 +118,11 @@ export default function QuickViewModal({
                     return (
                       <button
                         key={v.id}
+                        type="button"
                         disabled={out}
+                        aria-pressed={selected}
                         onClick={() => setVariationId(v.id)}
-                        className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors ${
+                        className={`rounded-full border px-3 py-1.5 text-xs font-bold transition-colors ${
                           selected
                             ? 'border-champagne bg-champagne text-white'
                             : out
@@ -119,11 +130,7 @@ export default function QuickViewModal({
                               : 'border-border text-charcoal hover:border-champagne'
                         }`}
                       >
-                        <span
-                          className="h-3 w-3 rounded-full border border-black/10"
-                          style={{ backgroundColor: v.color_hex }}
-                        />
-                        {v.size}
+                        {v.size} · {v.color_name}
                       </button>
                     );
                   })}

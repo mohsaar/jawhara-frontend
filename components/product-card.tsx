@@ -70,26 +70,31 @@ export default function ProductCard({
           >
             <Heart className={`h-4 w-4 ${fav ? 'fill-current' : ''}`} />
           </button>
+        </div>
+
+        {/* Quick add and quick view */}
+        <div className="absolute inset-x-3 bottom-3 flex translate-y-0 items-center gap-2 opacity-100 transition-all duration-300 sm:translate-y-2 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 sm:group-focus-within:translate-y-0 sm:group-focus-within:opacity-100">
+          <button
+            type="button"
+            onClick={() => firstVar && addToCart(product.id, firstVar.id)}
+            disabled={!firstVar}
+            className="flex min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-charcoal/90 py-2.5 text-xs font-bold text-ivory backdrop-blur disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            <ShoppingBag className="h-4 w-4 shrink-0" />
+            <span className="truncate">{firstVar ? 'إضافة سريعة إلى السلة' : 'نفذت الكمية'}</span>
+          </button>
           {onQuickView && (
             <button
+              type="button"
               onClick={() => onQuickView(product)}
-              aria-label="عرض سريع"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-white/80 text-charcoal backdrop-blur transition-colors hover:border-champagne hover:text-champagne-dark"
+              aria-label={`عرض سريع: ${product.title}`}
+              className="flex shrink-0 items-center justify-center gap-1.5 rounded-full border border-white/40 bg-white/90 px-3 py-2.5 text-xs font-bold text-charcoal backdrop-blur transition-colors hover:border-champagne hover:text-champagne-dark"
             >
               <Eye className="h-4 w-4" />
+              <span>عرض سريع</span>
             </button>
           )}
         </div>
-
-        {/* Quick add */}
-        <button
-          onClick={() => firstVar && addToCart(product.id, firstVar.id)}
-          disabled={!firstVar}
-          className="absolute inset-x-3 bottom-3 flex translate-y-0 items-center justify-center gap-2 rounded-full bg-charcoal/90 py-2.5 text-xs font-bold text-ivory opacity-100 backdrop-blur transition-all duration-300 sm:translate-y-2 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 sm:group-focus-within:translate-y-0 sm:group-focus-within:opacity-100 disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          <ShoppingBag className="h-4 w-4" />
-          {firstVar ? 'إضافة سريعة إلى السلة' : 'نفذت الكمية'}
-        </button>
       </div>
 
       <div className="flex flex-1 flex-col p-4">
