@@ -20,8 +20,8 @@ export default function ProductCard({
 
   return (
     <motion.div
-      whileHover={{ y: -6 }}
-      transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+      whileHover={{ y: -4 }}
+      transition={{ type: 'spring', stiffness: 320, damping: 30 }}
       className="group relative flex flex-col overflow-hidden rounded-3xl border border-border bg-card"
     >
       <div className="relative aspect-[3/4] overflow-hidden bg-secondary">
@@ -30,7 +30,7 @@ export default function ProductCard({
           <img
             src={product.images[0]}
             alt={product.title}
-            className="h-full w-full object-cover transition-transform duration-200 ease-out group-hover:scale-105"
+            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035]"
           />
           {product.images[1] && (
             /* eslint-disable-next-line @next/next/no-img-element */
@@ -58,7 +58,7 @@ export default function ProductCard({
         </div>
 
         {/* Actions */}
-        <div className="absolute left-3 top-3 flex flex-col gap-2 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+        <div className="absolute left-3 top-3 flex flex-col gap-2 opacity-100 transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
           <button
             onClick={() => toggleWishlist(product.id)}
             aria-label="أضيفي إلى المفضلة"
@@ -85,7 +85,7 @@ export default function ProductCard({
         <button
           onClick={() => firstVar && addToCart(product.id, firstVar.id)}
           disabled={!firstVar}
-          className="absolute inset-x-3 bottom-3 flex translate-y-3 items-center justify-center gap-2 rounded-full bg-charcoal/90 py-2.5 text-xs font-bold text-ivory opacity-0 backdrop-blur transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-60"
+          className="absolute inset-x-3 bottom-3 flex translate-y-0 items-center justify-center gap-2 rounded-full bg-charcoal/90 py-2.5 text-xs font-bold text-ivory opacity-100 backdrop-blur transition-all duration-300 sm:translate-y-2 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 sm:group-focus-within:translate-y-0 sm:group-focus-within:opacity-100 disabled:cursor-not-allowed disabled:opacity-60"
         >
           <ShoppingBag className="h-4 w-4" />
           {firstVar ? 'إضافة سريعة إلى السلة' : 'نفذت الكمية'}

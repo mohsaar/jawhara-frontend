@@ -16,20 +16,20 @@
     --secondary-foreground: 31 29 28;
     --muted: 240 236 229;
     --muted-foreground: 87 83 78;
-    --accent: 184 134 107;
+    --accent: 168 116 90;
     --accent-foreground: 255 255 255;
     --destructive: 186 42 58;
     --destructive-foreground: 255 255 255;
     --border: 234 228 220;
     --input: 234 228 220;
-    --ring: 184 134 107;
+    --ring: 168 116 90;
     --radius: 0.75rem;
     --charcoal: 31 29 28;
     --espresso: 59 52 42;
     --ivory: 250 248 245;
-    --champagne: 166 115 88;
+    --champagne: 168 116 90;
     --champagne-light: 184 134 107;
-    --champagne-dark: 143 95 71;
+    --champagne-dark: 140 94 70;
   }
   .dark {
     --background: 31 29 28;
@@ -44,13 +44,13 @@
     --secondary-foreground: 245 242 235;
     --muted: 59 52 42;
     --muted-foreground: 168 160 146;
-    --accent: 184 134 107;
+    --accent: 168 116 90;
     --accent-foreground: 31 29 28;
     --destructive: 220 70 80;
     --destructive-foreground: 255 255 255;
     --border: 74 66 55;
     --input: 74 66 55;
-    --ring: 184 134 107;
+    --ring: 168 116 90;
   }
 }
 
@@ -64,6 +64,16 @@
   /* Smooth only for in-page anchor jumps, not route changes */
   a[href^='#'] {
     scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
   body {
     @apply bg-background text-foreground;
@@ -95,9 +105,9 @@
   .text-gradient-champagne {
     background: linear-gradient(
       100deg,
-      hsl(18 30% 42%) 0%,
-      hsl(20 33% 56%) 45%,
-      hsl(18 30% 42%) 100%
+      hsl(18 34% 66%) 0%,
+      hsl(20 36% 72%) 45%,
+      hsl(18 34% 66%) 100%
     );
     -webkit-background-clip: text;
     background-clip: text;

@@ -1,6 +1,7 @@
 import './globals.css';
 import type { Metadata } from 'next';
 import { Cairo, Tajawal } from 'next/font/google';
+import { MotionConfig } from 'framer-motion';
 import { StoreProvider } from '@/context/store-context';
 import Navbar from '@/components/navbar';
 import Footer from '@/components/footer';
@@ -38,12 +39,14 @@ export default function RootLayout({
     <html lang="ar" dir="rtl" className={`bg-background ${cairo.variable} ${tajawal.variable}`}>
       <body className="font-tajawal antialiased">
         <StoreProvider>
-          <div className="flex min-h-screen flex-col">
-            <Navbar />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </div>
-          <CartDrawer />
+          <MotionConfig reducedMotion="user">
+            <div className="flex min-h-screen flex-col">
+              <Navbar />
+              <main className="flex-1">{children}</main>
+              <Footer />
+            </div>
+            <CartDrawer />
+          </MotionConfig>
         </StoreProvider>
       </body>
     </html>
