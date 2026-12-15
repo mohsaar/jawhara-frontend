@@ -16,19 +16,19 @@
     --secondary-foreground: 31 29 28;
     --muted: 240 236 229;
     --muted-foreground: 87 83 78;
-    --accent: 168 116 90;
-    --accent-foreground: 255 255 255;
+    --accent: 198 146 118;
+    --accent-foreground: 31 29 28;
     --destructive: 186 42 58;
     --destructive-foreground: 255 255 255;
-    --border: 234 228 220;
-    --input: 234 228 220;
-    --ring: 168 116 90;
+    --border: 221 211 199;
+    --input: 221 211 199;
+    --ring: 198 146 118;
     --radius: 0.75rem;
     --charcoal: 31 29 28;
     --espresso: 59 52 42;
     --ivory: 250 248 245;
-    --champagne: 168 116 90;
-    --champagne-light: 184 134 107;
+    --champagne: 198 146 118;
+    --champagne-light: 214 175 153;
     --champagne-dark: 140 94 70;
   }
   .dark {

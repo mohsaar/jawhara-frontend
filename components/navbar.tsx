@@ -18,20 +18,12 @@ const navLinks = [
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const pathname = usePathname();
   const { cartCount, wishlist, openCart } = useStore();
   const inputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -64,37 +56,30 @@ export default function Navbar() {
 
   return (
     <>
-      <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-out ${
-          scrolled
-            ? 'glass border-b border-border/70 py-2.5 shadow-warm'
-            : 'bg-transparent py-5'
-        }`}
+      <motion.header
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        className="fixed inset-x-0 top-0 z-50 border-b border-champagne/30 bg-charcoal/95 py-3 shadow-warm backdrop-blur-md transition-all duration-300"
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 lg:px-8">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3">
             <span
               className={`flex h-10 w-10 items-center justify-center rounded-full border font-cairo text-lg font-bold transition-colors duration-200 ${
-                scrolled
-                  ? 'border-champagne/60 bg-champagne/10 text-champagne-dark'
-                  : 'border-champagne/70 bg-white/10 text-white'
+                'border-champagne/70 bg-champagne/10 text-champagne-light'
               }`}
             >
               ج
             </span>
             <span className="flex flex-col leading-tight">
               <span
-                className={`font-cairo text-lg font-bold transition-colors duration-200 ${
-                  scrolled ? 'text-charcoal' : 'text-white'
-                }`}
+                className="font-cairo text-lg font-bold text-ivory transition-colors duration-200"
               >
                 الجوهرة
               </span>
               <span
-                className={`text-[10px] uppercase tracking-[0.3em] transition-colors duration-200 ${
-                  scrolled ? 'text-champagne-dark' : 'text-champagne-light'
-                }`}
+                className="text-[10px] uppercase tracking-[0.3em] text-champagne-light transition-colors duration-200"
               >
                 Jawhara
               </span>
@@ -110,13 +95,9 @@ export default function Navbar() {
                   key={link.label}
                   href={link.href}
                   className={`relative py-1 text-sm font-medium transition-colors duration-150 ${
-                    scrolled
-                      ? active
-                        ? 'text-champagne-dark'
-                        : 'text-charcoal/80 hover:text-champagne-dark'
-                      : active
-                        ? 'text-champagne-light'
-                        : 'text-white/85 hover:text-white'
+                    active
+                      ? 'text-champagne-light'
+                      : 'text-ivory hover:text-champagne-light'
                   }`}
                 >
                   {link.label}
@@ -137,22 +118,14 @@ export default function Navbar() {
             <button
               onClick={() => setSearchOpen(true)}
               aria-label="بحث"
-              className={`rounded-full p-2.5 transition-colors ${
-                scrolled
-                  ? 'text-charcoal hover:bg-secondary'
-                  : 'text-white hover:bg-white/10'
-              }`}
+              className="rounded-full p-2.5 text-ivory transition-colors hover:bg-white/10 hover:text-champagne-light"
             >
               <Search className="h-5 w-5" />
             </button>
             <Link
               href="/wishlist"
               aria-label="المفضلة"
-              className={`relative rounded-full p-2.5 transition-colors ${
-                scrolled
-                  ? 'text-charcoal hover:bg-secondary'
-                  : 'text-white hover:bg-white/10'
-              }`}
+              className="relative rounded-full p-2.5 text-ivory transition-colors hover:bg-white/10 hover:text-champagne-light"
             >
               <Heart className="h-5 w-5" />
               {wishlist.length > 0 && (
@@ -164,11 +137,7 @@ export default function Navbar() {
             <button
               onClick={openCart}
               aria-label="سلة التسوق"
-              className={`relative rounded-full p-2.5 transition-colors ${
-                scrolled
-                  ? 'text-charcoal hover:bg-secondary'
-                  : 'text-white hover:bg-white/10'
-              }`}
+              className="relative rounded-full p-2.5 text-ivory transition-colors hover:bg-white/10 hover:text-champagne-light"
             >
               <ShoppingBag className="h-5 w-5" />
               <AnimatePresence>
@@ -188,20 +157,14 @@ export default function Navbar() {
             <Link
               href="/login"
               aria-label="حسابي"
-              className={`hidden rounded-full p-2.5 transition-colors sm:block ${
-                scrolled
-                  ? 'text-charcoal hover:bg-secondary'
-                  : 'text-white hover:bg-white/10'
-              }`}
+              className="hidden rounded-full p-2.5 text-ivory transition-colors hover:bg-white/10 hover:text-champagne-light sm:block"
             >
               <User className="h-5 w-5" />
             </Link>
             <button
               onClick={() => setMobileOpen((v) => !v)}
               aria-label="القائمة"
-              className={`rounded-full p-2.5 transition-colors lg:hidden ${
-                scrolled ? 'text-charcoal' : 'text-white'
-              }`}
+              className="rounded-full p-2.5 text-ivory transition-colors hover:bg-white/10 hover:text-champagne-light lg:hidden"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -216,7 +179,7 @@ export default function Navbar() {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="glass overflow-hidden border-b border-border/60 lg:hidden"
+              className="overflow-hidden border-t border-champagne/20 bg-charcoal/98 lg:hidden"
             >
               <ul className="space-y-1 px-5 py-4">
                 {navLinks.map((link) => (
@@ -225,8 +188,8 @@ export default function Navbar() {
                       href={link.href}
                       className={`block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
                         isActive(link.href)
-                          ? 'bg-champagne/10 text-champagne-dark'
-                          : 'text-charcoal/80 hover:bg-secondary'
+                          ? 'bg-champagne/15 text-champagne-light'
+                          : 'text-ivory hover:bg-white/10 hover:text-champagne-light'
                       }`}
                     >
                       {link.label}
@@ -236,7 +199,7 @@ export default function Navbar() {
                 <li>
                   <Link
                     href="/login"
-                    className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-charcoal/80 hover:bg-secondary"
+                    className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-ivory hover:bg-white/10 hover:text-champagne-light"
                   >
                     <User className="h-4 w-4" /> تسجيل الدخول / حسابي
                   </Link>
@@ -245,7 +208,7 @@ export default function Navbar() {
             </motion.nav>
           )}
         </AnimatePresence>
-      </header>
+      </motion.header>
 
       {/* Search modal */}
       <AnimatePresence>

@@ -198,7 +198,7 @@ export default function CheckoutPage() {
                   <input
                     {...register('full_name')}
                     placeholder="مثال: سارة أحمد محمد"
-                    className="h-12 w-full rounded-xl border border-border bg-ivory px-4 text-sm outline-none transition-colors focus:border-champagne"
+                    className="h-12 w-full rounded-xl border border-border bg-card px-4 text-sm outline-none transition-colors focus:border-champagne"
                   />
                   {errors.full_name && (
                     <p className="mt-1.5 text-xs font-bold text-destructive">
@@ -215,7 +215,7 @@ export default function CheckoutPage() {
                     inputMode="tel"
                     dir="ltr"
                     placeholder="01xxxxxxxxx"
-                    className="h-12 w-full rounded-xl border border-border bg-ivory px-4 text-right text-sm outline-none transition-colors focus:border-champagne"
+                    className="h-12 w-full rounded-xl border border-border bg-card px-4 text-right text-sm outline-none transition-colors focus:border-champagne"
                   />
                   {errors.phone && (
                     <p className="mt-1.5 text-xs font-bold text-destructive">
@@ -229,7 +229,7 @@ export default function CheckoutPage() {
                   </label>
                   <select
                     {...register('governorate')}
-                    className="h-12 w-full rounded-xl border border-border bg-ivory px-4 text-sm text-charcoal outline-none transition-colors focus:border-champagne"
+                    className="h-12 w-full rounded-xl border border-border bg-card px-4 text-sm text-charcoal outline-none transition-colors focus:border-champagne"
                   >
                     <option value="">اختاري المحافظة</option>
                     {GOVERNORATES.map((g) => (
@@ -252,7 +252,7 @@ export default function CheckoutPage() {
                     {...register('address')}
                     rows={3}
                     placeholder="الحي، الشارع، رقم العمارة، الدور، علامة مميزة..."
-                    className="w-full rounded-xl border border-border bg-ivory p-4 text-sm outline-none transition-colors focus:border-champagne"
+                    className="w-full rounded-xl border border-border bg-card p-4 text-sm outline-none transition-colors focus:border-champagne"
                   />
                   {errors.address && (
                     <p className="mt-1.5 text-xs font-bold text-destructive">
@@ -443,7 +443,7 @@ export default function CheckoutPage() {
                       setPromoError(false);
                     }}
                     placeholder="كود الخصم"
-                    className={`h-10 flex-1 rounded-full border bg-ivory px-3.5 text-xs outline-none focus:border-champagne ${
+                    className={`h-10 flex-1 rounded-full border bg-card px-3.5 text-xs outline-none focus:border-champagne ${
                       promoError ? 'border-destructive' : 'border-border'
                     }`}
                   />
