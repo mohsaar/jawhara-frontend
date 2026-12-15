@@ -65,9 +65,9 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-out ${
           scrolled
-            ? 'glass border-b border-border/60 py-2.5 shadow-warm'
+            ? 'glass border-b border-border/70 py-2.5 shadow-warm'
             : 'bg-transparent py-5'
         }`}
       >

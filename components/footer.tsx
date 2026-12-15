@@ -3,10 +3,9 @@ import { Instagram, Facebook, Twitter, Mail, Phone, MapPin } from 'lucide-react'
 
 const shopLinks = [
   { label: 'كل المنتجات', href: '/shop' },
-  { label: 'إكسسوارات ومجوهرات', href: '/shop?category=accessories' },
-  { label: 'طرح وشالات', href: '/shop?category=scarves' },
-  { label: 'عناية وعطور', href: '/shop?category=care' },
-  { label: 'سليبر ومنتجات منزلية', href: '/shop?category=home' },
+  { label: 'أزياء نسائية وأطفال', href: '/shop?category=fashion' },
+  { label: 'مجوهرات وإكسسوارات', href: '/shop?category=accessories' },
+  { label: 'عناية بالجسم وعطور', href: '/shop?category=care' },
 ];
 
 const serviceLinks = [
@@ -38,8 +37,8 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-sm leading-relaxed text-ivory/75">
-              دار أزياء راقية تقدّم إكسسوارات وطرحاً فاخرة، ومنتجات عناية
-              بجسمك ومنزلك — لمسات مختارة بعناية لتجعل كل يوم أجمل.
+              الجوهرة تجمع الأزياء النسائية وأزياء الأطفال والمجوهرات، مع منتجات
+              العناية بالجسم والعطور والعناية الشخصية — لمسات مختارة لكل يوم.
             </p>
             <div className="mt-5 flex items-center gap-3">
               {[Instagram, Facebook, Twitter].map((Icon, i) => (

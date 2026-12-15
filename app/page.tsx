@@ -55,7 +55,7 @@ export default function Home() {
           >
             <Sparkles className="h-4 w-4 text-champagne" />
             <span className="text-sm font-medium text-ivory">
-              تشكيلة خريف / شتاء ٢٠٢٦ — إكسسوارات وطرح وعناية وصلت حديثاً
+              أزياء نسائية وأطفال، مجوهرات وعناية — اختيارات الجوهرة الجديدة
             </span>
           </motion.div>
 
@@ -76,8 +76,8 @@ export default function Home() {
               transition={{ duration: 0.8, delay: 0.4 }}
               className="mt-5 max-w-xl text-base leading-relaxed text-ivory/90 sm:text-lg"
             >
-              تشكيلة مختارة من الإكسسوارات والطرح، ومنتجات العناية والجمال —
-              لمسات راقية تصنع فرقاً في كل تفصيلة.
+              اختيارات أنيقة من الأزياء النسائية وملابس الأطفال والمجوهرات، إلى جانب
+              العناية بالجسم والعطور — لمسات راقية لكل يوم.
             </motion.p>
 
             <motion.div
@@ -94,10 +94,10 @@ export default function Home() {
                 <ArrowLeft className="h-5 w-5 transition-transform duration-150 group-hover:-translate-x-1" />
               </Link>
               <Link
-                href="/shop?category=accessories"
+                href="/shop?category=fashion"
                 className="inline-flex items-center justify-center rounded-full border border-ivory/40 bg-white/10 px-8 py-4 text-base font-bold text-ivory backdrop-blur transition-colors duration-150 hover:border-champagne hover:text-champagne"
               >
-                الإكسسوارات والمجوهرات
+                أزياء وطرح ومنتجات أطفال
               </Link>
             </motion.div>
           </div>
