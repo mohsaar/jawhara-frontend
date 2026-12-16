@@ -150,4 +150,53 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+  .shop-catalog {
+    --shop-ivory: #FAF8F5;
+    --shop-white: #FFFFFF;
+    --shop-charcoal: #1C1917;
+    --shop-bronze: #9A6B42;
+    --shop-bronze-deep: #8C5E46;
+    background-color: var(--shop-ivory);
+    color: var(--shop-charcoal);
+  }
+  .shop-catalog .bg-background,
+  .shop-catalog .bg-ivory,
+  .shop-catalog .bg-secondary {
+    background-color: var(--shop-ivory);
+  }
+  .shop-catalog .bg-card,
+  .shop-catalog .bg-white {
+    background-color: var(--shop-white);
+  }
+  .shop-catalog .bg-charcoal {
+    background-color: var(--shop-charcoal);
+  }
+  .shop-catalog .text-charcoal,
+  .shop-catalog .text-foreground {
+    color: var(--shop-charcoal);
+  }
+  .shop-catalog .text-ivory {
+    color: var(--shop-ivory);
+  }
+  .shop-catalog .bg-champagne {
+    background-color: var(--shop-bronze);
+  }
+  .shop-catalog .text-champagne {
+    color: var(--shop-bronze);
+  }
+  .shop-catalog .text-champagne-dark {
+    color: var(--shop-bronze-deep);
+  }
+  .shop-catalog .border-champagne {
+    border-color: var(--shop-bronze);
+  }
+  .shop-catalog .bg-champagne\/10 {
+    background-color: color-mix(in srgb, var(--shop-bronze) 10%, transparent);
+  }
+  .shop-catalog .border-champagne\/40 {
+    border-color: color-mix(in srgb, var(--shop-bronze) 40%, transparent);
+  }
+  .shop-catalog input[type='range'] {
+    accent-color: var(--shop-bronze);
+  }
 }

@@ -54,7 +54,7 @@ export default function ProductCard({
         {/* Badges */}
         <div className="absolute right-3 top-3 flex flex-col gap-1.5">
           {off && (
-            <span className="rounded-full bg-destructive px-2.5 py-1 text-xs font-bold text-white shadow">
+            <span className="rounded-full bg-champagne px-2.5 py-1 text-xs font-bold text-white shadow">
               خصم {off}٪
             </span>
           )}
@@ -114,12 +114,12 @@ export default function ProductCard({
           </span>
           <span>({product.reviews_count.toLocaleString('ar-EG')})</span>
         </div>
-        <div className="mt-2 flex items-baseline gap-2">
-          <span className="font-tajawal text-base font-bold text-champagne-dark">
+        <div className="mt-2 flex flex-col items-start gap-0.5 sm:flex-row sm:items-baseline sm:gap-2">
+          <span className="font-tajawal text-sm font-bold text-champagne-dark sm:text-base">
             {formatPrice(product.price)}
           </span>
           {product.old_price && (
-            <span className="text-sm text-muted-foreground line-through">
+            <span className="text-xs text-muted-foreground line-through sm:text-sm">
               {formatPrice(product.old_price)}
             </span>
           )}
