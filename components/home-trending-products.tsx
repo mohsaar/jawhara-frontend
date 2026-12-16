@@ -39,7 +39,7 @@ export default function HomeTrendingProducts() {
           <StaggerContainer
             viewport={homeViewport}
             stagger={0.02}
-            className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:gap-5 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-4"
+            className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-smooth px-5 pb-4 touch-pan-x sm:gap-5 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-4"
           >
             {trending.map((product) => (
               <StaggerItem

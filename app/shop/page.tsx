@@ -327,7 +327,7 @@ function ShopContent() {
         </p>
       </div>
 
-      <nav aria-label="تصفحي التصنيفات" className="-mx-5 mb-5 flex snap-x snap-mandatory gap-2 overflow-x-auto px-5 pb-2 lg:hidden">
+      <nav aria-label="تصفحي التصنيفات" className="no-scrollbar -mx-5 mb-5 flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain scroll-smooth px-5 pb-2 touch-pan-x lg:hidden">
         {[{ id: 'all', name: 'الكل' }, ...categories].map((item) => (
           <button
             key={item.id}

@@ -112,7 +112,7 @@ export default function Home() {
           </h2>
         </FadeInUp>
 
-        <nav aria-label="تصفحي التصنيفات" className="mb-6 flex snap-x snap-mandatory gap-2 overflow-x-auto pb-2 lg:justify-center">
+        <nav aria-label="تصفحي التصنيفات" className="no-scrollbar mb-6 flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain scroll-smooth pb-2 touch-pan-x lg:justify-center">
           {categories.map((cat) => (
             <Link key={cat.id} href={`/shop?category=${cat.id}`} className="shrink-0 snap-start rounded-full border border-border bg-card px-4 py-2 text-sm font-bold text-charcoal transition-colors hover:border-champagne hover:text-champagne-dark">
               {cat.name}
@@ -120,7 +120,7 @@ export default function Home() {
           ))}
         </nav>
 
-        <StaggerContainer viewport={homeViewport} stagger={0.025} className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-4">
+        <StaggerContainer viewport={homeViewport} stagger={0.025} className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-smooth px-5 pb-4 touch-pan-x md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-4">
           {categories.map((cat) => (
             <StaggerItem key={cat.id} distance={8} duration={0.16} className="w-[72%] shrink-0 snap-start sm:w-[48%] md:w-auto">
               <Link
