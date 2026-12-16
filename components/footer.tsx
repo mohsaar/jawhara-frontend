@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { MapPin } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
 
 const shopLinks = [
   { label: 'أزياء وطرح', href: '/shop?category=scarves' },
@@ -64,11 +64,36 @@ export default function Footer() {
           </nav>
 
           <div className="col-span-2 md:col-span-1">
-            <h2 className="mb-4 font-cairo text-base font-bold text-ivory">مناطق التوصيل</h2>
-            <div className="flex items-start gap-3 text-[15px] leading-relaxed text-ivory/90">
-              <MapPin className="mt-1 size-5 shrink-0 text-champagne-light" aria-hidden="true" />
-              <p>القاهرة والجيزة والإسكندرية، ومحافظات أخرى متاحة عند إتمام الطلب.</p>
-            </div>
+            <h2 className="mb-4 font-cairo text-base font-bold text-ivory">تواصلي معنا</h2>
+            <ul className="flex flex-col gap-4 text-[15px] leading-relaxed text-ivory/90">
+              <li className="flex items-center gap-3">
+                <Phone className="size-5 shrink-0 text-champagne-light" aria-hidden="true" />
+                <a
+                  href="https://wa.me/201025859100"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  dir="ltr"
+                  aria-label="تواصلي عبر واتساب على الرقم +20 10 25859100"
+                  className="transition-colors hover:text-champagne-light"
+                >
+                  +20 10 25859100
+                </a>
+              </li>
+              <li className="flex items-center gap-3">
+                <Mail className="size-5 shrink-0 text-champagne-light" aria-hidden="true" />
+                <a
+                  href="mailto:jawhara.care.eg@gmail.com"
+                  dir="ltr"
+                  className="break-all transition-colors hover:text-champagne-light"
+                >
+                  jawhara.care.eg@gmail.com
+                </a>
+              </li>
+              <li className="flex items-start gap-3">
+                <MapPin className="mt-1 size-5 shrink-0 text-champagne-light" aria-hidden="true" />
+                <p>قرية الجزائر، الدقهلية (بالقرب من جمصة) — توصيل وشحن في المنصورة وبلقاس</p>
+              </li>
+            </ul>
           </div>
         </div>
 
