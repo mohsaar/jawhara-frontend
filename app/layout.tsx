@@ -35,7 +35,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ar" dir="rtl" className={`${cairo.variable} ${tajawal.variable} bg-[#FAF8F5]`}>
+    <html lang="ar" dir="rtl" className={`${cairo.variable} ${tajawal.variable} bg-background`}>
       <body className="font-tajawal antialiased">
         <StoreProvider>
           <div className="flex min-h-screen flex-col">

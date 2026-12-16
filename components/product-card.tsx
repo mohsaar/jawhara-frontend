@@ -54,7 +54,7 @@ export default function ProductCard({
         {/* Badges */}
         <div className="absolute right-3 top-3 flex flex-col gap-1.5">
           {off && (
-            <span className="rounded-full bg-destructive px-2.5 py-1 text-[11px] font-bold text-white shadow">
+            <span className="rounded-full bg-destructive px-2.5 py-1 text-xs font-bold text-white shadow">
               خصم {off}٪
             </span>
           )}
@@ -93,7 +93,7 @@ export default function ProductCard({
         <button
           onClick={() => firstVar && addToCart(product.id, firstVar.id)}
           disabled={!firstVar}
-          className="absolute inset-x-2 bottom-2 flex translate-y-0 items-center justify-center gap-1.5 rounded-full bg-charcoal/90 py-2 text-[11px] font-bold text-ivory opacity-100 backdrop-blur transition-all duration-200 md:inset-x-3 md:bottom-3 md:translate-y-3 md:py-2.5 md:text-xs md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-60"
+          className="absolute inset-x-2 bottom-2 flex translate-y-0 items-center justify-center gap-1.5 rounded-full bg-charcoal/90 py-2 text-sm font-bold text-ivory opacity-100 backdrop-blur transition-all duration-200 md:inset-x-3 md:bottom-3 md:translate-y-3 md:py-2.5 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-60"
         >
           <ShoppingBag className="h-4 w-4" />
           {firstVar ? 'إضافة سريعة إلى السلة' : 'نفذت الكمية'}
@@ -107,7 +107,7 @@ export default function ProductCard({
         >
           {product.title}
         </Link>
-        <div className="mt-1.5 flex items-center gap-1 text-xs text-muted-foreground">
+        <div className="mt-1.5 flex items-center gap-1 text-sm text-muted-foreground">
           <span className="text-champagne-dark">★</span>
           <span className="font-bold text-charcoal">
             {product.rating.toLocaleString('ar-EG')}
@@ -119,7 +119,7 @@ export default function ProductCard({
             {formatPrice(product.price)}
           </span>
           {product.old_price && (
-            <span className="text-xs text-muted-foreground line-through">
+            <span className="text-sm text-muted-foreground line-through">
               {formatPrice(product.old_price)}
             </span>
           )}
