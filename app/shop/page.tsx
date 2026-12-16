@@ -430,6 +430,7 @@ function ShopContent() {
             <StaggerContainer
               key={`${category}-${sizes.join()}-${colors.join()}-${maxPrice}-${sort}-${search}`}
               className="grid grid-cols-2 gap-3 sm:gap-6 xl:grid-cols-3"
+              viewport={{ once: true, amount: 'some' }}
             >
               {filtered.map((p) => (
                 <StaggerItem key={p.id}>

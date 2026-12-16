@@ -154,10 +154,10 @@ function NavbarContent() {
           </DrawerHeader>
           <div className="flex flex-col gap-2 px-5 pb-4">
             {[
+              { label: 'الكل', value: 'all' },
               { label: 'أزياء وطرح ومنتجات أطفال', value: 'apparel' },
               { label: 'مجوهرات وإكسسوارات', value: 'accessories' },
               { label: 'عناية وعطور', value: 'care' },
-              { label: 'الكل', value: 'all' },
             ].map((category) => (
               <Link
                 key={category.value}
