@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -26,6 +27,7 @@ import {
   type Order,
 } from '@/lib/mock-data';
 import { FadeInUp } from '@/components/motion-primitives';
+import { CheckoutRouteSkeleton } from '@/components/route-skeletons';
 
 const checkoutSchema = z.object({
   full_name: z.string().min(3, 'الاسم مطلوب (٣ أحرف على الأقل)'),
@@ -41,6 +43,7 @@ type CheckoutForm = z.infer<typeof checkoutSchema>;
 export default function CheckoutPage() {
   const {
     cartDetails,
+    hydrated,
     subtotal,
     discount,
     discountRate,
@@ -65,6 +68,8 @@ export default function CheckoutPage() {
     resolver: zodResolver(checkoutSchema),
     defaultValues: { governorate: '' },
   });
+
+  if (!hydrated) return <CheckoutRouteSkeleton />;
 
   const shippingCost = SHIPPING_OPTIONS[shippingMethod].cost;
   const total = subtotal - discount + shippingCost;
@@ -393,10 +398,12 @@ export default function CheckoutPage() {
               {cartDetails.map(({ item, product, variation }) => (
                 <div key={item.id} className="flex items-center gap-3">
                   <div className="relative shrink-0">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <Image
                       src={product.images[0]}
                       alt={product.title}
+                      width={48}
+                      height={64}
+                      sizes="48px"
                       className="h-16 w-12 rounded-lg object-cover"
                     />
                     <span className="absolute -top-1.5 -left-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-charcoal text-[10px] font-bold text-ivory">

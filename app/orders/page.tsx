@@ -1,10 +1,12 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { Package, ShoppingBag } from 'lucide-react';
 import { useStore } from '@/context/store-context';
 import { formatPrice } from '@/lib/mock-data';
 import { FadeInUp, StaggerContainer, StaggerItem } from '@/components/motion-primitives';
+import { OrdersRouteSkeleton } from '@/components/route-skeletons';
 
 const statusStyles: Record<string, string> = {
   'قيد المعالجة': 'bg-secondary text-espresso border-border',
@@ -14,7 +16,9 @@ const statusStyles: Record<string, string> = {
 };
 
 export default function OrdersPage() {
-  const { orders } = useStore();
+  const { orders, hydrated } = useStore();
+
+  if (!hydrated) return <OrdersRouteSkeleton />;
 
   if (orders.length === 0) {
     return (
@@ -84,10 +88,12 @@ export default function OrdersPage() {
             <div className="space-y-3 px-5 py-4">
               {order.items.map((item, i) => (
                 <div key={i} className="flex items-center gap-3">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src={item.image}
                     alt={item.title}
+                    width={48}
+                    height={64}
+                    sizes="48px"
                     className="h-16 w-12 rounded-lg object-cover"
                   />
                   <div className="flex-1">

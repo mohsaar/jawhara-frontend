@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import {
@@ -36,11 +37,13 @@ export default function Home() {
       {/* ===== Hero ===== */}
       <section className="relative flex min-h-[100svh] items-center overflow-hidden">
         <div className="absolute inset-0">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src={heroImage}
             alt="تشكيلة الجوهرة الراقية"
-            className="h-full w-full object-cover"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-l from-charcoal/90 via-charcoal/65 to-charcoal/35" />
         </div>
@@ -87,6 +90,7 @@ export default function Home() {
             >
               <Link
                 href="/shop"
+                prefetch
                 className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-champagne-gradient px-8 py-4 text-base font-bold text-white shadow-warm transition-transform duration-150 hover:scale-[1.03] active:scale-[0.98]"
               >
                 تسوّقي التشكيلة
@@ -94,6 +98,7 @@ export default function Home() {
               </Link>
               <Link
                 href="/shop?category=fashion"
+                prefetch
                 className="inline-flex items-center justify-center rounded-full border border-ivory/40 bg-white/10 px-8 py-4 text-base font-bold text-ivory backdrop-blur transition-colors duration-150 hover:border-champagne hover:text-champagne"
               >
                 أزياء وطرح ومنتجات أطفال
@@ -156,14 +161,16 @@ export default function Home() {
             <StaggerItem key={cat.id}>
               <Link
                 href={`/shop?category=${cat.id}`}
+                prefetch
                 className="group relative block overflow-hidden rounded-3xl"
               >
-                <div className="aspect-[3/4]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                <div className="relative aspect-[3/4]">
+                  <Image
                     src={cat.image}
                     alt={cat.name}
-                    className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
+                    fill
+                    sizes="(max-width: 1024px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-200 group-hover:scale-105"
                   />
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/20 to-transparent" />
@@ -197,6 +204,7 @@ export default function Home() {
             </div>
             <Link
               href="/shop"
+              prefetch
               className="group inline-flex items-center gap-2 rounded-full border border-charcoal/15 px-5 py-2.5 text-sm font-bold text-charcoal transition-colors hover:border-champagne hover:text-champagne-dark"
             >
               عرض الكل
@@ -251,10 +259,12 @@ export default function Home() {
 
           <FadeInUp delay={0.15} className="relative hidden lg:block">
             <div className="overflow-hidden rounded-[2rem]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src="https://images.pexels.com/photos/28808301/pexels-photo-28808301.jpeg?auto=compress&cs=tinysrgb&w=900"
                 alt="تفاصيل من تشكيلة الجوهرة"
+                width={900}
+                height={1125}
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className="aspect-[4/5] w-full object-cover"
               />
             </div>

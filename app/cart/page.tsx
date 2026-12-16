@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import {
@@ -13,10 +14,12 @@ import {
 } from 'lucide-react';
 import { useStore } from '@/context/store-context';
 import { formatPrice } from '@/lib/mock-data';
+import { CartRouteSkeleton } from '@/components/route-skeletons';
 
 export default function CartPage() {
   const {
     cartDetails,
+    hydrated,
     updateQuantity,
     removeFromCart,
     subtotal,
@@ -35,6 +38,8 @@ export default function CartPage() {
     setPromoError(!ok);
     if (ok) setCode('');
   };
+
+  if (!hydrated) return <CartRouteSkeleton />;
 
   if (cartDetails.length === 0) {
     return (
@@ -74,10 +79,12 @@ export default function CartPage() {
               key={item.id}
               className="flex gap-4 rounded-3xl border border-border bg-card p-4"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src={product.images[0]}
                 alt={product.title}
+                width={112}
+                height={144}
+                sizes="(max-width: 640px) 96px, 112px"
                 className="h-32 w-24 rounded-2xl object-cover sm:h-36 sm:w-28"
               />
               <div className="flex flex-1 flex-col">
@@ -85,6 +92,7 @@ export default function CartPage() {
                   <div>
                     <Link
                       href={`/products/${product.id}`}
+                      prefetch
                       className="font-cairo text-base font-bold text-charcoal hover:text-champagne-dark sm:text-lg"
                     >
                       {product.title}

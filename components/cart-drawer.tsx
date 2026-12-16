@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
@@ -70,6 +71,7 @@ export default function CartDrawer() {
                 </p>
                 <Link
                   href="/shop"
+                  prefetch
                   onClick={closeCart}
                   className="rounded-full bg-charcoal px-6 py-3 text-sm font-bold text-ivory transition-transform hover:scale-[1.03] active:scale-[0.98]"
                 >
@@ -88,16 +90,19 @@ export default function CartDrawer() {
                       exit={{ opacity: 0, x: -40 }}
                       className="flex gap-3 rounded-2xl border border-border bg-card p-3"
                     >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
+                      <Image
                         src={product.images[0]}
                         alt={product.title}
+                        width={80}
+                        height={96}
+                        sizes="80px"
                         className="h-24 w-20 rounded-xl object-cover"
                       />
                       <div className="flex flex-1 flex-col">
                         <div className="flex items-start justify-between gap-2">
                           <Link
                             href={`/products/${product.id}`}
+                            prefetch
                             onClick={closeCart}
                             className="text-sm font-bold leading-snug text-charcoal hover:text-champagne-dark"
                           >
@@ -164,6 +169,7 @@ export default function CartDrawer() {
                   <div className="mt-4 grid grid-cols-2 gap-3">
                     <Link
                       href="/cart"
+                      prefetch
                       onClick={closeCart}
                       className="rounded-full border border-charcoal/20 px-4 py-3 text-center text-sm font-bold text-charcoal transition-colors hover:bg-secondary"
                     >
@@ -171,6 +177,7 @@ export default function CartDrawer() {
                     </Link>
                     <Link
                       href="/checkout"
+                      prefetch
                       onClick={closeCart}
                       className="rounded-full bg-charcoal px-4 py-3 text-center text-sm font-bold text-ivory transition-transform hover:scale-[1.02] active:scale-[0.98]"
                     >

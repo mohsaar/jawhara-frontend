@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { Search, SlidersHorizontal, X, ChevronDown, RotateCcw } from 'lucide-react';
 import { categories, products } from '@/lib/mock-data';
 import ProductCard from '@/components/product-card';
+import { ShopRouteSkeleton } from '@/components/route-skeletons';
 import QuickViewModal from '@/components/quick-view-modal';
 import { StaggerContainer, StaggerItem } from '@/components/motion-primitives';
 import type { Product as ProductType } from '@/lib/mock-data';
@@ -206,7 +207,7 @@ function ShopContent() {
           <button type="button" onClick={resetFilters} className="mt-5 rounded-full bg-charcoal px-6 py-2.5 text-sm font-bold text-ivory">إعادة ضبط البحث والفلاتر</button>
         </div>
       ) : (
-        <StaggerContainer key={`${category}-${minPrice}-${maxPrice}-${availability}-${tags.join()}-${sort}-${search}`} className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
+        <StaggerContainer className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
           {filtered.map((product) => <StaggerItem key={product.id}><ProductCard product={product} onQuickView={setQuickView} /></StaggerItem>)}
         </StaggerContainer>
       )}
@@ -230,5 +231,5 @@ function ShopContent() {
 }
 
 export default function ShopPage() {
-  return <Suspense fallback={<div className="mx-auto max-w-7xl px-5 pb-24 pt-28 lg:px-8"><div className="h-10 w-40 animate-pulse rounded-xl bg-secondary" /></div>}><ShopContent /></Suspense>;
+  return <Suspense fallback={<ShopRouteSkeleton />}><ShopContent /></Suspense>;
 }

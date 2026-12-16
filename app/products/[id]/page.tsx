@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -47,7 +48,7 @@ export default function ProductDetailsPage() {
       setQty(1);
       setActiveImage(0);
     }
-  }, [product?.id]);
+  }, [product]);
 
   const variation = product?.variations.find((v) => v.id === variationId);
   const maxQty = variation?.stock_quantity ?? 0;
@@ -55,7 +56,7 @@ export default function ProductDetailsPage() {
   const off = product ? discountPercent(product.price, product.old_price) : null;
   const productReviews = useMemo(
     () => (product ? getProductReviews(product.id) : []),
-    [product?.id]
+    [product]
   );
 
   if (!product) {
@@ -121,27 +122,35 @@ export default function ProductDetailsPage() {
                     : 'border-transparent opacity-60 hover:opacity-100'
                 }`}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src={image}
                   alt=""
-                  className="h-full w-full object-cover"
+                  fill
+                  sizes="80px"
+                  className="object-cover"
                 />
               </button>
             ))}
           </div>
           <div className="relative flex-1 overflow-hidden rounded-3xl bg-secondary">
             <AnimatePresence mode="wait">
-              <motion.img
+              <motion.div
                 key={activeImage}
-                src={product.images[activeImage]}
-                alt={product.title}
                 initial={{ opacity: 0, scale: 1.04 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.35 }}
-                className="aspect-[3/4] w-full object-cover"
-              />
+                className="relative aspect-[3/4] w-full"
+              >
+                <Image
+                  src={product.images[activeImage]}
+                  alt={product.title}
+                  fill
+                  priority={activeImage === 0}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              </motion.div>
             </AnimatePresence>
             {off && (
               <span className="absolute right-4 top-4 rounded-full bg-destructive px-3 py-1.5 text-xs font-bold text-white shadow">

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
+import Image from 'next/image';
 import { Heart, Menu, Search, ShoppingBag, User, X } from 'lucide-react';
 import { Command } from 'cmdk';
 import { useStore } from '@/context/store-context';
@@ -51,16 +52,21 @@ export default function Navbar() {
         )
       : [];
 
-  const isActive = (href: string) =>
-    href === '/' ? pathname === '/' : pathname.startsWith(href);
+  const activeNavIndex =
+    pathname === '/'
+      ? 0
+      : pathname === '/wishlist'
+        ? 3
+        : pathname === '/orders'
+          ? 4
+          : pathname === '/shop' || pathname.startsWith('/products/')
+            ? 1
+            : -1;
 
   return (
     <>
-      <motion.header
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed inset-x-0 top-0 z-50 border-b border-[rgb(var(--header-border)/0.32)] bg-[rgb(var(--header-surface)/0.94)] py-3 text-[rgb(var(--header-foreground))] shadow-warm backdrop-blur-md transition-all duration-300"
+      <header
+        className="fixed inset-x-0 top-0 z-50 border-b border-[rgb(var(--header-border)/0.32)] bg-[rgb(var(--header-surface)/0.94)] py-3 text-[rgb(var(--header-foreground))] shadow-warm backdrop-blur-md"
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 lg:px-8">
           {/* Logo */}
@@ -88,12 +94,13 @@ export default function Navbar() {
 
           {/* Desktop links with layoutId indicator */}
           <nav className="hidden items-center gap-5 md:flex lg:gap-7">
-            {navLinks.map((link) => {
-              const active = isActive(link.href);
+            {navLinks.map((link, index) => {
+              const active = index === activeNavIndex;
               return (
                 <Link
                   key={link.label}
                   href={link.href}
+                  prefetch
                   className={`relative py-1 text-base font-semibold transition-colors duration-150 ${
                     active
                       ? 'text-champagne-light'
@@ -123,6 +130,7 @@ export default function Navbar() {
             </button>
             <Link
               href="/wishlist"
+              prefetch
               aria-label="المفضلة"
               className="relative rounded-full p-2.5 text-ivory transition-colors hover:bg-white/10 hover:text-champagne-light"
             >
@@ -155,6 +163,7 @@ export default function Navbar() {
             </button>
             <Link
               href="/login"
+              prefetch
               aria-label="حسابي"
               className="hidden rounded-full p-2.5 text-ivory transition-colors hover:bg-white/10 hover:text-champagne-light sm:block"
             >
@@ -181,12 +190,13 @@ export default function Navbar() {
               className="overflow-hidden border-t border-[rgb(var(--header-border)/0.28)] bg-[rgb(var(--header-surface)/0.98)] md:hidden"
             >
               <ul className="flex flex-col gap-1 px-5 py-4">
-                {navLinks.map((link) => (
+                {navLinks.map((link, index) => (
                   <li key={link.label}>
                     <Link
                       href={link.href}
+                      prefetch
                       className={`block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                        isActive(link.href)
+                        index === activeNavIndex
                           ? 'bg-champagne/20 text-ivory'
                           : 'text-ivory hover:bg-white/10 hover:text-champagne-light'
                       }`}
@@ -198,6 +208,7 @@ export default function Navbar() {
                 <li>
                   <Link
                     href="/login"
+                    prefetch
                     className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-ivory hover:bg-white/10 hover:text-champagne-light"
                   >
                     <User className="h-4 w-4" /> تسجيل الدخول / حسابي
@@ -207,7 +218,7 @@ export default function Navbar() {
             </motion.nav>
           )}
         </AnimatePresence>
-      </motion.header>
+      </header>
 
       {/* Search modal */}
       <AnimatePresence>
@@ -255,13 +266,16 @@ export default function Navbar() {
                     <Link
                       key={p.id}
                       href={`/products/${p.id}`}
+                      prefetch
                       onClick={() => setSearchOpen(false)}
                       className="flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-secondary"
                     >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
+                      <Image
                         src={p.images[0]}
                         alt={p.title}
+                        width={40}
+                        height={48}
+                        sizes="40px"
                         className="h-12 w-10 rounded-lg object-cover"
                       />
                       <span className="flex-1">

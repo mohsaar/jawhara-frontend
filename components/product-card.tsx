@@ -1,12 +1,14 @@
 'use client';
 
+import { memo } from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Heart, Eye, ShoppingBag } from 'lucide-react';
 import Link from 'next/link';
 import { useStore } from '@/context/store-context';
 import { discountPercent, formatPrice, type Product } from '@/lib/mock-data';
 
-export default function ProductCard({
+function ProductCard({
   product,
   onQuickView,
 }: {
@@ -25,20 +27,27 @@ export default function ProductCard({
       className="group relative flex flex-col overflow-hidden rounded-3xl border border-border bg-card"
     >
       <div className="relative aspect-[3/4] overflow-hidden bg-secondary">
-        <Link href={`/products/${product.id}`} aria-label={product.title}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+        <Link
+          href={`/products/${product.id}`}
+          prefetch
+          aria-label={product.title}
+          className="absolute inset-0"
+        >
+          <Image
             src={product.images[0]}
             alt={product.title}
-            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035]"
+            fill
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035]"
           />
           {product.images[1] && (
-            /* eslint-disable-next-line @next/next/no-img-element */
-            <img
+            <Image
               src={product.images[1]}
               alt=""
               aria-hidden
-              className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+              fill
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+              className="object-cover opacity-0 transition-opacity duration-200 group-hover:opacity-100"
             />
           )}
         </Link>
@@ -125,3 +134,5 @@ export default function ProductCard({
     </motion.div>
   );
 }
+
+export default memo(ProductCard);

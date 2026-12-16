@@ -6,12 +6,15 @@ import { useStore } from '@/context/store-context';
 import { getProduct } from '@/lib/mock-data';
 import ProductCard from '@/components/product-card';
 import { StaggerContainer, StaggerItem, FadeInUp } from '@/components/motion-primitives';
+import { WishlistRouteSkeleton } from '@/components/route-skeletons';
 
 export default function WishlistPage() {
-  const { wishlist } = useStore();
+  const { wishlist, hydrated } = useStore();
   const items = wishlist
     .map((id) => getProduct(id))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+  if (!hydrated) return <WishlistRouteSkeleton />;
 
   return (
     <div className="mx-auto max-w-7xl px-5 pb-24 pt-28 lg:px-8">

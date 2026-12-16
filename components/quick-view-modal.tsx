@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Heart, Minus, Plus, ShoppingBag, Star, X, Check } from 'lucide-react';
@@ -58,11 +59,12 @@ export default function QuickViewModal({
             aria-labelledby="quick-view-title"
           >
             <div className="relative aspect-[3/4] sm:aspect-auto">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src={product.images[0]}
                 alt={product.title}
-                className="h-full w-full rounded-t-3xl object-cover sm:rounded-r-3xl sm:rounded-t-none sm:rounded-l-3xl"
+                fill
+                sizes="(max-width: 640px) 100vw, 50vw"
+                className="rounded-t-3xl object-cover sm:rounded-r-3xl sm:rounded-t-none sm:rounded-l-3xl"
               />
               <button
                 onClick={onClose}
@@ -204,6 +206,7 @@ export default function QuickViewModal({
 
               <Link
                 href={`/products/${product.id}`}
+                prefetch
                 className="mt-4 text-center text-xs font-bold text-champagne-dark underline-offset-4 hover:underline"
               >
                 عرض التفاصيل الكاملة
