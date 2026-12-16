@@ -30,6 +30,9 @@
     --champagne: 198 146 118;
     --champagne-light: 214 175 153;
     --champagne-dark: 140 94 70;
+    --header-surface: 137 108 99;
+    --header-border: 242 221 209;
+    --header-foreground: 250 248 245;
   }
   .dark {
     --background: 31 29 28;

@@ -43,7 +43,6 @@ export default function Home() {
             className="h-full w-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-l from-charcoal/90 via-charcoal/65 to-charcoal/35" />
-          <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/25 to-charcoal/45" />
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-5 lg:px-8">

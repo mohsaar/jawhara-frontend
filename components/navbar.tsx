@@ -60,26 +60,26 @@ export default function Navbar() {
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed inset-x-0 top-0 z-50 border-b border-champagne/30 bg-charcoal/95 py-3 shadow-warm backdrop-blur-md transition-all duration-300"
+        className="fixed inset-x-0 top-0 z-50 border-b border-[rgb(var(--header-border)/0.32)] bg-[rgb(var(--header-surface)/0.94)] py-3 text-[rgb(var(--header-foreground))] shadow-warm backdrop-blur-md transition-all duration-300"
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 lg:px-8">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3">
             <span
               className={`flex h-10 w-10 items-center justify-center rounded-full border font-cairo text-lg font-bold transition-colors duration-200 ${
-                'border-champagne/70 bg-champagne/10 text-champagne-light'
+                'border-champagne bg-champagne/15 text-ivory'
               }`}
             >
               ج
             </span>
             <span className="flex flex-col leading-tight">
               <span
-                className="font-cairo text-lg font-bold text-ivory transition-colors duration-200"
+                className="font-cairo text-xl font-bold text-ivory transition-colors duration-200"
               >
                 الجوهرة
               </span>
               <span
-                className="text-[10px] uppercase tracking-[0.3em] text-champagne-light transition-colors duration-200"
+                className="text-[11px] font-medium uppercase tracking-[0.3em] text-ivory/85 transition-colors duration-200"
               >
                 Jawhara
               </span>
@@ -87,14 +87,14 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop links with layoutId indicator */}
-          <nav className="hidden items-center gap-7 lg:flex">
+          <nav className="hidden items-center gap-5 md:flex lg:gap-7">
             {navLinks.map((link) => {
               const active = isActive(link.href);
               return (
                 <Link
                   key={link.label}
                   href={link.href}
-                  className={`relative py-1 text-sm font-medium transition-colors duration-150 ${
+                  className={`relative py-1 text-base font-semibold transition-colors duration-150 ${
                     active
                       ? 'text-champagne-light'
                       : 'text-ivory hover:text-champagne-light'
@@ -163,7 +163,7 @@ export default function Navbar() {
             <button
               onClick={() => setMobileOpen((v) => !v)}
               aria-label="القائمة"
-              className="rounded-full p-2.5 text-ivory transition-colors hover:bg-white/10 hover:text-champagne-light lg:hidden"
+              className="rounded-full p-2.5 text-ivory transition-colors hover:bg-white/10 hover:text-champagne-light md:hidden"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -178,16 +178,16 @@ export default function Navbar() {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="overflow-hidden border-t border-champagne/20 bg-charcoal/98 lg:hidden"
+              className="overflow-hidden border-t border-[rgb(var(--header-border)/0.28)] bg-[rgb(var(--header-surface)/0.98)] md:hidden"
             >
-              <ul className="space-y-1 px-5 py-4">
+              <ul className="flex flex-col gap-1 px-5 py-4">
                 {navLinks.map((link) => (
                   <li key={link.label}>
                     <Link
                       href={link.href}
                       className={`block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
                         isActive(link.href)
-                          ? 'bg-champagne/15 text-champagne-light'
+                          ? 'bg-champagne/20 text-ivory'
                           : 'text-ivory hover:bg-white/10 hover:text-champagne-light'
                       }`}
                     >
