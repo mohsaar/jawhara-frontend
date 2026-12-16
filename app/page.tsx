@@ -8,11 +8,13 @@ import {
   Star,
   Truck,
 } from 'lucide-react';
-import { categories } from '@/lib/mock-data';
+import { categories, getExperienceYears } from '@/lib/mock-data';
 import CustomerReviews from '@/components/customer-reviews';
 import HomeTrendingProducts from '@/components/home-trending-products';
 import NewsletterSignupForm from '@/components/newsletter-signup-form';
 import { FadeInUp, StaggerContainer, StaggerItem } from '@/components/motion-primitives';
+
+export const dynamic = 'force-dynamic';
 
 const heroImage =
   'https://images.pexels.com/photos/25355739/pexels-photo-25355739.jpeg?auto=compress&cs=tinysrgb&w=1920';
@@ -173,13 +175,13 @@ export default function Home() {
               والإكسسوارات، ومنتجات العناية والعطور. نؤمن أن الجمال الحقيقي
               يسكن في التفاصيل التي تعبّر عنك كل يوم.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-8">
+            <div className="mt-8 grid grid-cols-3 items-start gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-8">
               {[
-                { value: '7', label: 'سنوات من الخبرة' },
+                { value: String(getExperienceYears()), label: 'سنوات من الخبرة' },
                 { value: '850+', label: 'عميلة سعيدة' },
                 { value: '4.7', label: 'متوسط التقييم', rating: true },
               ].map((stat) => (
-                <div key={stat.label}>
+                <div key={stat.label} className="text-center sm:text-right">
                   <p className="inline-flex items-center gap-1 font-cairo text-2xl font-extrabold text-champagne" dir="ltr">
                     <bdi>{stat.value}</bdi>
                     {stat.rating && <Star className="size-4 fill-current" aria-hidden="true" />}

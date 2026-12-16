@@ -10,21 +10,25 @@ const FAST_EASE = [0.22, 1, 0.36, 1] as const;
 export function FadeInUp({
   children,
   delay = 0,
+  distance = 20,
+  duration = 0.22,
   className,
   viewport: viewportOptions,
 }: {
   children: React.ReactNode;
   delay?: number;
+  distance?: number;
+  duration?: number;
   className?: string;
   viewport?: HTMLMotionProps<'div'>['viewport'];
 }) {
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: distance }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={viewportOptions ?? defaultViewport}
-      transition={{ duration: 0.22, delay, ease: FAST_EASE }}
+      transition={{ duration, delay, ease: FAST_EASE }}
     >
       {children}
     </motion.div>

@@ -47,11 +47,14 @@ export type Review = {
 
 export type CustomerReview = {
   id: number;
-  reviewer: string;
-  city: string;
+  productId: number | null;
+  productTitle: string;
+  reviewerName: string;
   rating: number;
-  item: string;
-  quote: string;
+  comment: string;
+  createdAt: string | null;
+  isApproved: boolean;
+  categorySlug: string | null;
 };
 
 export type CartItem = {
@@ -124,6 +127,10 @@ export function formatPrice(amount: number): string {
 
 export function formatNumber(n: number): string {
   return new Intl.NumberFormat('ar-EG').format(n);
+}
+
+export function getExperienceYears(startYear = 2018): number {
+  return Math.max(1, new Date().getFullYear() - startYear);
 }
 
 export function discountPercent(price: number, oldPrice?: number): number | null {
@@ -432,31 +439,62 @@ export const products: Product[] = [
   },
 ];
 
-// Replace with real customer reviews before publishing these testimonials.
+// Supplied customer quotes; the 5-star ratings are provisional because original scores were not provided.
 export const CUSTOMER_REVIEWS: CustomerReview[] = [
   {
     id: 1,
-    reviewer: 'سارة م. (مثال)',
-    city: 'المنصورة',
+    productId: null,
+    productTitle: 'شنطة',
+    reviewerName: 'ندا ع.',
     rating: 5,
-    item: 'طرحة حرير سادة',
-    quote: 'الخامة ناعمة جداً واللون أجمل على الطبيعة، ووصل الطلب بتغليف مرتب.',
+    comment: 'شنطة خامتها جميلة أوي وسعرها بره أغلى من عندك على فكرة.',
+    createdAt: null,
+    isApproved: true,
+    categorySlug: 'accessories',
   },
   {
     id: 2,
-    reviewer: 'نور أ. (مثال)',
-    city: 'القاهرة',
-    rating: 4.7,
-    item: 'طقم أساور ذهبية',
-    quote: 'التفاصيل أنيقة وخفيفة في اللبس، والتوصيل كان سريعاً والتجربة لطيفة.',
+    productId: null,
+    productTitle: 'شنط وشرابات',
+    reviewerName: 'عميلة متجر',
+    rating: 5,
+    comment: 'ما شاء الله الشنطة تحفة والشرابات تحفة بجد.',
+    createdAt: null,
+    isApproved: true,
+    categorySlug: 'accessories',
   },
   {
     id: 3,
-    reviewer: 'منى س. (مثال)',
-    city: 'الإسكندرية',
+    productId: null,
+    productTitle: 'تجربة الشراء والتعامل',
+    reviewerName: 'شروق ف.',
     rating: 5,
-    item: 'عطر زهري فاخر',
-    quote: 'رائحة هادئة وثابتة وتغليف جميل، سأطلبه مرة أخرى بإذن الله.',
+    comment: 'من يوم لما اتعاملت معاكي ملقتش عندك أي حاجة مش كويسة، اللهم بارك على كل حاجة وكفاية أسلوبك ومعاملتك.',
+    createdAt: null,
+    isApproved: true,
+    categorySlug: null,
+  },
+  {
+    id: 4,
+    productId: null,
+    productTitle: 'باديهات واسترتش',
+    reviewerName: 'أم سما',
+    rating: 5,
+    comment: 'ما شاء الله تبارك الله الباديهات تحفة والاسترتش كمان والله خامته أحلى من اللي شوفتها قبل كده.',
+    createdAt: null,
+    isApproved: true,
+    categorySlug: 'scarves',
+  },
+  {
+    id: 5,
+    productId: null,
+    productTitle: 'منتجات العناية',
+    reviewerName: 'عميلة عناية',
+    rating: 5,
+    comment: 'جميل أوي ومفعوله رهيب وبيفرق جداً بجد.',
+    createdAt: null,
+    isApproved: true,
+    categorySlug: 'care',
   },
 ];
 
@@ -485,6 +523,88 @@ export function getCategory(id: string): Category | undefined {
 
 export function getProductReviews(productId: number): Review[] {
   return reviews.filter((r) => r.product_id === productId);
+}
+
+function isValidCustomerReview(review: CustomerReview): boolean {
+  if (!review || typeof review !== 'object') return false;
+
+  const hasSafeDate =
+    review.createdAt === null ||
+    (typeof review.createdAt === 'string' &&
+      review.createdAt.length <= 40 &&
+      Number.isFinite(Date.parse(review.createdAt)));
+  const hasValidProductId =
+    review.productId === null ||
+    (Number.isSafeInteger(review.productId) && review.productId > 0);
+  const hasValidCategory =
+    review.categorySlug === null ||
+    categories.some((category) => category.id === review.categorySlug);
+
+  return (
+    Number.isSafeInteger(review.id) &&
+    review.id > 0 &&
+    hasValidProductId &&
+    hasValidCategory &&
+    typeof review.productTitle === 'string' &&
+    review.productTitle.trim().length > 0 &&
+    review.productTitle.length <= 120 &&
+    typeof review.reviewerName === 'string' &&
+    review.reviewerName.trim().length > 0 &&
+    review.reviewerName.length <= 80 &&
+    typeof review.comment === 'string' &&
+    review.comment.trim().length > 0 &&
+    review.comment.length <= 1200 &&
+    Number.isFinite(review.rating) &&
+    review.rating >= 0 &&
+    review.rating <= 5 &&
+    typeof review.isApproved === 'boolean' &&
+    hasSafeDate
+  );
+}
+
+export function getWeeklyFeaturedReviews(
+  customerReviews: CustomerReview[],
+  limit = 3,
+): CustomerReview[] {
+  const safeLimit = Number.isFinite(limit)
+    ? Math.min(10, Math.max(0, Math.floor(limit)))
+    : 3;
+  if (safeLimit === 0 || !Array.isArray(customerReviews)) return [];
+
+  const eligibleReviews = customerReviews
+    .filter(
+      (review): review is CustomerReview =>
+        isValidCustomerReview(review) &&
+        review.isApproved &&
+        review.rating >= 4.7,
+    )
+    .sort((a, b) => {
+      const ratingOrder = b.rating - a.rating;
+      if (ratingOrder !== 0) return ratingOrder;
+      return (b.createdAt ? Date.parse(b.createdAt) : 0) -
+        (a.createdAt ? Date.parse(a.createdAt) : 0) || a.id - b.id;
+    });
+
+  if (eligibleReviews.length === 0) return [];
+
+  const now = new Date();
+  const weekDate = new Date(
+    Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()),
+  );
+  const weekday = weekDate.getUTCDay() || 7;
+  weekDate.setUTCDate(weekDate.getUTCDate() + 4 - weekday);
+  const weekYear = weekDate.getUTCFullYear();
+  const firstDayOfWeekYear = Date.UTC(weekYear, 0, 1);
+  const weekNumber = Math.ceil(
+    ((weekDate.getTime() - firstDayOfWeekYear) / 86400000 + 1) / 7,
+  );
+  const firstIndex = (weekYear * 53 + weekNumber) % eligibleReviews.length;
+  const count = Math.min(safeLimit, eligibleReviews.length);
+
+  return Array.from(
+    { length: count },
+    (_, index) => eligibleReviews[(firstIndex + index) % eligibleReviews.length],
+  );
 }
 
 export function uniqueSizes(list: Product[]): string[] {
