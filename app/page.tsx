@@ -64,17 +64,17 @@ export default function Home() {
               اختيارات أنيقة لتفاصيل يومك.
             </p>
 
-            <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row">
+            <div className="mt-8 flex flex-col gap-3.5 sm:mt-9 sm:flex-row sm:gap-3">
               <Link
                 href="/shop"
-                className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-champagne-gradient px-6 py-3 text-sm font-bold text-white shadow-warm transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] sm:px-8 sm:py-4 sm:text-base"
+                className="group inline-flex h-14 items-center justify-center gap-2.5 rounded-full bg-champagne-gradient px-6 py-3 text-sm font-bold text-white shadow-warm transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] sm:h-16 sm:px-8 sm:py-4 sm:text-base"
               >
                 تسوّقي التشكيلة
                 <ArrowLeft className="h-5 w-5 transition-transform duration-150 group-hover:-translate-x-1" />
               </Link>
               <Link
                 href="/shop?category=accessories"
-                className="inline-flex items-center justify-center rounded-full border border-ivory/80 bg-charcoal/70 px-6 py-3 text-sm font-bold text-ivory shadow-warm backdrop-blur transition-colors duration-150 hover:bg-charcoal/90 sm:px-8 sm:py-4 sm:text-base"
+                className="inline-flex h-14 items-center justify-center rounded-full border border-ivory/80 bg-charcoal/70 px-6 py-3 text-sm font-bold text-ivory shadow-warm backdrop-blur transition-colors duration-150 hover:bg-charcoal/90 sm:h-16 sm:px-8 sm:py-4 sm:text-base"
               >
                 الإكسسوارات والمجوهرات
               </Link>

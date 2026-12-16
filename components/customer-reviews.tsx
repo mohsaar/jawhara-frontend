@@ -5,13 +5,20 @@ import {
   getCategory,
   getProduct,
   getWeeklyFeaturedReviews,
+  products,
 } from '@/lib/mock-data';
 import { FadeInUp } from '@/components/motion-primitives';
 
 const reviewsViewport = { once: true, amount: 'some' } as const;
 
-function getReviewDestination(productId: number | null, categorySlug: string | null) {
-  const product = productId === null ? undefined : getProduct(productId);
+function getReviewDestination(
+  productId: number | null,
+  productTitle: string,
+  categorySlug: string | null,
+) {
+  const product =
+    (productId === null ? undefined : getProduct(productId)) ??
+    products.find((item) => item.title.trim() === productTitle.trim());
   if (product) {
     return { href: `/products/${product.id}`, label: 'تفاصيل المنتج', title: product.title };
   }
@@ -55,9 +62,13 @@ export default function CustomerReviews() {
           </p>
         </FadeInUp>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+        <div className="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {featuredReviews.map((review, index) => {
-            const destination = getReviewDestination(review.productId, review.categorySlug);
+            const destination = getReviewDestination(
+              review.productId,
+              review.productTitle,
+              review.categorySlug,
+            );
 
             return (
             <FadeInUp
@@ -70,7 +81,8 @@ export default function CustomerReviews() {
             >
               <Link
                 href={destination.href}
-                className="group flex h-full min-h-64 flex-col rounded-2xl border border-border bg-card p-5 shadow-[0_12px_30px_-26px_rgba(28,25,23,0.38)] transition-shadow hover:shadow-[0_16px_34px_-24px_rgba(28,25,23,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-dark focus-visible:ring-offset-2 sm:p-6"
+                dir="rtl"
+                className="group flex h-full min-h-64 flex-col rounded-2xl border border-border bg-card p-5 text-right shadow-[0_12px_30px_-26px_rgba(28,25,23,0.38)] transition-shadow hover:shadow-[0_16px_34px_-24px_rgba(28,25,23,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-dark focus-visible:ring-offset-2 sm:p-6"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">
@@ -91,7 +103,7 @@ export default function CustomerReviews() {
                   </span>
                 </div>
 
-                <blockquote className="mt-5 min-h-24 flex-1 line-clamp-4 text-sm leading-relaxed text-charcoal/85">
+                <blockquote dir="rtl" className="mt-5 min-h-24 flex-1 break-words text-right text-sm leading-relaxed text-charcoal/85 line-clamp-4">
                   “{review.comment}”
                 </blockquote>
 
