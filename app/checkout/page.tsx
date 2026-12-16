@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -26,6 +27,7 @@ import {
   type Order,
 } from '@/lib/mock-data';
 import { FadeInUp } from '@/components/motion-primitives';
+import { CheckoutRouteSkeleton } from '@/components/route-skeletons';
 
 const checkoutSchema = z.object({
   full_name: z.string().min(3, 'الاسم مطلوب (٣ أحرف على الأقل)'),
@@ -41,6 +43,7 @@ type CheckoutForm = z.infer<typeof checkoutSchema>;
 export default function CheckoutPage() {
   const {
     cartDetails,
+    hydrated,
     subtotal,
     discount,
     discountRate,
@@ -65,6 +68,8 @@ export default function CheckoutPage() {
     resolver: zodResolver(checkoutSchema),
     defaultValues: { governorate: '' },
   });
+
+  if (!hydrated) return <CheckoutRouteSkeleton />;
 
   const shippingCost = SHIPPING_OPTIONS[shippingMethod].cost;
   const total = subtotal - discount + shippingCost;
@@ -198,7 +203,7 @@ export default function CheckoutPage() {
                   <input
                     {...register('full_name')}
                     placeholder="مثال: سارة أحمد محمد"
-                    className="h-12 w-full rounded-xl border border-border bg-ivory px-4 text-sm outline-none transition-colors focus:border-champagne"
+                    className="h-12 w-full rounded-xl border border-border bg-card px-4 text-sm outline-none transition-colors focus:border-champagne"
                   />
                   {errors.full_name && (
                     <p className="mt-1.5 text-xs font-bold text-destructive">
@@ -215,7 +220,7 @@ export default function CheckoutPage() {
                     inputMode="tel"
                     dir="ltr"
                     placeholder="01xxxxxxxxx"
-                    className="h-12 w-full rounded-xl border border-border bg-ivory px-4 text-right text-sm outline-none transition-colors focus:border-champagne"
+                    className="h-12 w-full rounded-xl border border-border bg-card px-4 text-right text-sm outline-none transition-colors focus:border-champagne"
                   />
                   {errors.phone && (
                     <p className="mt-1.5 text-xs font-bold text-destructive">
@@ -229,7 +234,7 @@ export default function CheckoutPage() {
                   </label>
                   <select
                     {...register('governorate')}
-                    className="h-12 w-full rounded-xl border border-border bg-ivory px-4 text-sm text-charcoal outline-none transition-colors focus:border-champagne"
+                    className="h-12 w-full rounded-xl border border-border bg-card px-4 text-sm text-charcoal outline-none transition-colors focus:border-champagne"
                   >
                     <option value="">اختاري المحافظة</option>
                     {GOVERNORATES.map((g) => (
@@ -252,7 +257,7 @@ export default function CheckoutPage() {
                     {...register('address')}
                     rows={3}
                     placeholder="الحي، الشارع، رقم العمارة، الدور، علامة مميزة..."
-                    className="w-full rounded-xl border border-border bg-ivory p-4 text-sm outline-none transition-colors focus:border-champagne"
+                    className="w-full rounded-xl border border-border bg-card p-4 text-sm outline-none transition-colors focus:border-champagne"
                   />
                   {errors.address && (
                     <p className="mt-1.5 text-xs font-bold text-destructive">
@@ -393,10 +398,12 @@ export default function CheckoutPage() {
               {cartDetails.map(({ item, product, variation }) => (
                 <div key={item.id} className="flex items-center gap-3">
                   <div className="relative shrink-0">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <Image
                       src={product.images[0]}
                       alt={product.title}
+                      width={48}
+                      height={64}
+                      sizes="48px"
                       className="h-16 w-12 rounded-lg object-cover"
                     />
                     <span className="absolute -top-1.5 -left-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-charcoal text-[10px] font-bold text-ivory">
@@ -443,7 +450,7 @@ export default function CheckoutPage() {
                       setPromoError(false);
                     }}
                     placeholder="كود الخصم"
-                    className={`h-10 flex-1 rounded-full border bg-ivory px-3.5 text-xs outline-none focus:border-champagne ${
+                    className={`h-10 flex-1 rounded-full border bg-card px-3.5 text-xs outline-none focus:border-champagne ${
                       promoError ? 'border-destructive' : 'border-border'
                     }`}
                   />

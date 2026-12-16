@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
+import Image from 'next/image';
 import { Heart, Menu, Search, ShoppingBag, User, X } from 'lucide-react';
 import { Command } from 'cmdk';
 import { useStore } from '@/context/store-context';
@@ -18,20 +19,12 @@ const navLinks = [
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const pathname = usePathname();
   const { cartCount, wishlist, openCart } = useStore();
   const inputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -59,42 +52,40 @@ export default function Navbar() {
         )
       : [];
 
-  const isActive = (href: string) =>
-    href === '/' ? pathname === '/' : pathname.startsWith(href);
+  const activeNavIndex =
+    pathname === '/'
+      ? 0
+      : pathname === '/wishlist'
+        ? 3
+        : pathname === '/orders'
+          ? 4
+          : pathname === '/shop' || pathname.startsWith('/products/')
+            ? 1
+            : -1;
 
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
-          scrolled
-            ? 'glass border-b border-border/60 py-2.5 shadow-warm'
-            : 'bg-transparent py-5'
-        }`}
+        className="fixed inset-x-0 top-0 z-50 border-b border-[rgb(var(--header-border)/0.32)] bg-[rgb(var(--header-surface)/0.94)] py-3 text-[rgb(var(--header-foreground))] shadow-warm backdrop-blur-md"
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 lg:px-8">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3">
             <span
               className={`flex h-10 w-10 items-center justify-center rounded-full border font-cairo text-lg font-bold transition-colors duration-200 ${
-                scrolled
-                  ? 'border-champagne/60 bg-champagne/10 text-champagne-dark'
-                  : 'border-champagne/70 bg-white/10 text-white'
+                'border-champagne bg-champagne/15 text-ivory'
               }`}
             >
               ج
             </span>
             <span className="flex flex-col leading-tight">
               <span
-                className={`font-cairo text-lg font-bold transition-colors duration-200 ${
-                  scrolled ? 'text-charcoal' : 'text-white'
-                }`}
+                className="font-cairo text-xl font-bold text-ivory transition-colors duration-200"
               >
                 الجوهرة
               </span>
               <span
-                className={`text-[10px] uppercase tracking-[0.3em] transition-colors duration-200 ${
-                  scrolled ? 'text-champagne-dark' : 'text-champagne-light'
-                }`}
+                className="text-[11px] font-medium uppercase tracking-[0.3em] text-ivory/85 transition-colors duration-200"
               >
                 Jawhara
               </span>
@@ -102,29 +93,25 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop links with layoutId indicator */}
-          <nav className="hidden items-center gap-7 lg:flex">
-            {navLinks.map((link) => {
-              const active = isActive(link.href);
+          <nav className="hidden items-center gap-5 md:flex lg:gap-7">
+            {navLinks.map((link, index) => {
+              const active = index === activeNavIndex;
               return (
                 <Link
                   key={link.label}
                   href={link.href}
-                  className={`relative py-1 text-sm font-medium transition-colors duration-150 ${
-                    scrolled
-                      ? active
-                        ? 'text-champagne-dark'
-                        : 'text-charcoal/80 hover:text-champagne-dark'
-                      : active
-                        ? 'text-champagne-light'
-                        : 'text-white/85 hover:text-white'
+                  prefetch
+                  className={`relative py-1 text-base font-semibold transition-colors duration-150 ${
+                    active
+                      ? 'text-champagne-light'
+                      : 'text-ivory hover:text-champagne-light'
                   }`}
                 >
                   {link.label}
                   {active && (
-                    <motion.span
-                      layoutId="nav-underline"
+                    <span
+                      aria-hidden="true"
                       className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-champagne"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
                 </Link>
@@ -137,22 +124,15 @@ export default function Navbar() {
             <button
               onClick={() => setSearchOpen(true)}
               aria-label="بحث"
-              className={`rounded-full p-2.5 transition-colors ${
-                scrolled
-                  ? 'text-charcoal hover:bg-secondary'
-                  : 'text-white hover:bg-white/10'
-              }`}
+              className="rounded-full p-2.5 text-ivory transition-colors hover:bg-white/10 hover:text-champagne-light"
             >
               <Search className="h-5 w-5" />
             </button>
             <Link
               href="/wishlist"
+              prefetch
               aria-label="المفضلة"
-              className={`relative rounded-full p-2.5 transition-colors ${
-                scrolled
-                  ? 'text-charcoal hover:bg-secondary'
-                  : 'text-white hover:bg-white/10'
-              }`}
+              className="relative rounded-full p-2.5 text-ivory transition-colors hover:bg-white/10 hover:text-champagne-light"
             >
               <Heart className="h-5 w-5" />
               {wishlist.length > 0 && (
@@ -164,11 +144,7 @@ export default function Navbar() {
             <button
               onClick={openCart}
               aria-label="سلة التسوق"
-              className={`relative rounded-full p-2.5 transition-colors ${
-                scrolled
-                  ? 'text-charcoal hover:bg-secondary'
-                  : 'text-white hover:bg-white/10'
-              }`}
+              className="relative rounded-full p-2.5 text-ivory transition-colors hover:bg-white/10 hover:text-champagne-light"
             >
               <ShoppingBag className="h-5 w-5" />
               <AnimatePresence>
@@ -187,21 +163,16 @@ export default function Navbar() {
             </button>
             <Link
               href="/login"
+              prefetch
               aria-label="حسابي"
-              className={`hidden rounded-full p-2.5 transition-colors sm:block ${
-                scrolled
-                  ? 'text-charcoal hover:bg-secondary'
-                  : 'text-white hover:bg-white/10'
-              }`}
+              className="hidden rounded-full p-2.5 text-ivory transition-colors hover:bg-white/10 hover:text-champagne-light sm:block"
             >
               <User className="h-5 w-5" />
             </Link>
             <button
               onClick={() => setMobileOpen((v) => !v)}
               aria-label="القائمة"
-              className={`rounded-full p-2.5 transition-colors lg:hidden ${
-                scrolled ? 'text-charcoal' : 'text-white'
-              }`}
+              className="rounded-full p-2.5 text-ivory transition-colors hover:bg-white/10 hover:text-champagne-light md:hidden"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -216,17 +187,18 @@ export default function Navbar() {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="glass overflow-hidden border-b border-border/60 lg:hidden"
+              className="overflow-hidden border-t border-[rgb(var(--header-border)/0.28)] bg-[rgb(var(--header-surface)/0.98)] md:hidden"
             >
-              <ul className="space-y-1 px-5 py-4">
-                {navLinks.map((link) => (
+              <ul className="flex flex-col gap-1 px-5 py-4">
+                {navLinks.map((link, index) => (
                   <li key={link.label}>
                     <Link
                       href={link.href}
+                      prefetch
                       className={`block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                        isActive(link.href)
-                          ? 'bg-champagne/10 text-champagne-dark'
-                          : 'text-charcoal/80 hover:bg-secondary'
+                        index === activeNavIndex
+                          ? 'bg-champagne/20 text-ivory'
+                          : 'text-ivory hover:bg-white/10 hover:text-champagne-light'
                       }`}
                     >
                       {link.label}
@@ -236,7 +208,8 @@ export default function Navbar() {
                 <li>
                   <Link
                     href="/login"
-                    className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-charcoal/80 hover:bg-secondary"
+                    prefetch
+                    className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-ivory hover:bg-white/10 hover:text-champagne-light"
                   >
                     <User className="h-4 w-4" /> تسجيل الدخول / حسابي
                   </Link>
@@ -293,13 +266,16 @@ export default function Navbar() {
                     <Link
                       key={p.id}
                       href={`/products/${p.id}`}
+                      prefetch
                       onClick={() => setSearchOpen(false)}
                       className="flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-secondary"
                     >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
+                      <Image
                         src={p.images[0]}
                         alt={p.title}
+                        width={40}
+                        height={48}
+                        sizes="40px"
                         className="h-12 w-10 rounded-lg object-cover"
                       />
                       <span className="flex-1">

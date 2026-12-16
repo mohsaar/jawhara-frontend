@@ -23,6 +23,7 @@ type StoreContextValue = {
   wishlist: number[];
   orders: Order[];
   promoCode: string | null;
+  hydrated: boolean;
   isCartOpen: boolean;
   openCart: () => void;
   closeCart: () => void;
@@ -62,6 +63,15 @@ function readStorage<T>(key: string, fallback: T): T {
   }
 }
 
+function writeStorage<T>(key: string, value: T): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Keep the storefront usable when browser storage is blocked or full.
+  }
+}
+
 export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [wishlist, setWishlist] = useState<number[]>([]);
@@ -79,19 +89,16 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (hydrated) window.localStorage.setItem('jawhara-cart', JSON.stringify(cart));
+    if (hydrated) writeStorage('jawhara-cart', cart);
   }, [cart, hydrated]);
   useEffect(() => {
-    if (hydrated)
-      window.localStorage.setItem('jawhara-wishlist', JSON.stringify(wishlist));
+    if (hydrated) writeStorage('jawhara-wishlist', wishlist);
   }, [wishlist, hydrated]);
   useEffect(() => {
-    if (hydrated)
-      window.localStorage.setItem('jawhara-orders', JSON.stringify(orders));
+    if (hydrated) writeStorage('jawhara-orders', orders);
   }, [orders, hydrated]);
   useEffect(() => {
-    if (hydrated)
-      window.localStorage.setItem('jawhara-promo', JSON.stringify(promoCode));
+    if (hydrated) writeStorage('jawhara-promo', promoCode);
   }, [promoCode, hydrated]);
 
   const addToCart = useCallback(
@@ -235,6 +242,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     wishlist,
     orders,
     promoCode,
+    hydrated,
     isCartOpen,
     openCart: () => setCartOpen(true),
     closeCart: () => setCartOpen(false),

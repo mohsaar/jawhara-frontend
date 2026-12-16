@@ -124,32 +124,25 @@ export function discountPercent(price: number, oldPrice?: number): number | null
 
 export const categories: Category[] = [
   {
+    id: 'fashion',
+    name: 'أزياء وطرح ومنتجات أطفال',
+    tagline: 'اختيارات أنيقة للمرأة والصغار',
+    image:
+      'https://images.pexels.com/photos/25355739/pexels-photo-25355739.jpeg?auto=compress&cs=tinysrgb&w=800',
+  },
+  {
     id: 'accessories',
-    name: 'إكسسوارات ومجوهرات',
+    name: 'مجوهرات وإكسسوارات',
     tagline: 'أساور، خواتم، حلقان وإكسسوارات شعر',
     image:
       'https://images.pexels.com/photos/4155254/pexels-photo-4155254.jpeg?auto=compress&cs=tinysrgb&w=800',
   },
   {
-    id: 'scarves',
-    name: 'طرح وشالات',
-    tagline: 'أقمشة حريرية ناعمة بلمسات راقية',
-    image:
-      'https://images.pexels.com/photos/33595151/pexels-photo-33595151.jpeg?auto=compress&cs=tinysrgb&w=800',
-  },
-  {
     id: 'care',
     name: 'عناية وعطور',
-    tagline: 'عطور ومخمريات وشموع بعبق فاخر',
+    tagline: 'عناية بالجسم وعطور وعناية شخصية',
     image:
       'https://images.pexels.com/photos/20591019/pexels-photo-20591019.jpeg?auto=compress&cs=tinysrgb&w=800',
-  },
-  {
-    id: 'home',
-    name: 'سليبر ومنتجات منزلية',
-    tagline: 'لمسات دافئة لمنزلك وراحتك',
-    image:
-      'https://images.pexels.com/photos/6632921/pexels-photo-6632921.jpeg?auto=compress&cs=tinysrgb&w=800',
   },
 ];
 
@@ -251,7 +244,7 @@ export const products: Product[] = [
     title: 'طرحة حرير سادة',
     description:
       'طرحة من الحرير الطبيعي الفاخر بملمس انسيابي ينسدل بنعومة، قطعة أساسية في خزانة كل أنيقة.',
-    category_id: 'scarves',
+    category_id: 'fashion',
     images: [img('27408060'), img('3582113')],
     price: 560,
     rating: 4.9,
@@ -273,7 +266,7 @@ export const products: Product[] = [
     title: 'شال مطرز فاخر',
     description:
       'شال بتفاصيل مطرزة يدوياً وحواف مصقولة، يمنح إطلالتك دفئاً وفخامة في الأمسيات الباردة.',
-    category_id: 'scarves',
+    category_id: 'fashion',
     images: [img('33595151'), img('8995783')],
     price: 890,
     is_new: true,
@@ -295,7 +288,7 @@ export const products: Product[] = [
     title: 'طرحة مطبوعة عصرية',
     description:
       'طرحة بطبعة عصرية وألوان متدفقة تنسجم مع إطلالاتك اليومية، خفيفة التنفس وسهلة التنسيق.',
-    category_id: 'scarves',
+    category_id: 'fashion',
     images: [img('23092140'), img('10634555')],
     price: 480,
     old_price: 600,
@@ -357,42 +350,42 @@ export const products: Product[] = [
   },
   {
     id: 10,
-    title: 'شمعة معطرة فاخرة',
+    title: 'غسول جسم معطر',
     description:
-      'شمعة صويا طبيعية برائحة دافئة من الفانيليا والتوابل، تصنع أجواءً هادئة في ركنك المفضل.',
+      'غسول لطيف ينظف البشرة ويتركها ناعمة مع رائحة منعشة تدوم بعد الاستحمام.',
     category_id: 'care',
-    images: [img('37023121'), img('3944496')],
+    images: [img('4202326'), img('4612149')],
     price: 350,
     is_new: true,
     rating: 4.8,
     reviews_count: 11,
     specs: {
-      fabric: 'شمع صويا طبيعي — مدة احتراق حتى ٤٥ ساعة',
-      care: 'تُقص فتيلة الشمعة قبل كل إضاءة',
+      fabric: 'تركيبة لطيفة للاستخدام اليومي',
+      care: 'يُستخدم على بشرة مبللة ثم يُشطف جيداً',
       shipping: 'شحن خلال ٣ - ٥ أيام عمل',
-      origin: 'صناعة يدوية حصرية للجوهرة',
+      origin: 'تركيبة مختارة من الجوهرة',
     },
     variations: [
-      { id: 1001, size: 'مقاس واحد', color_name: 'عنبري', color_hex: '#C9974B', stock_quantity: 10 },
-      { id: 1002, size: 'مقاس واحد', color_name: 'أبيض ثلجي', color_hex: '#F5F2EC', stock_quantity: 8 },
+      { id: 1001, size: '٢٥٠ مل', color_name: 'حليبي', color_hex: '#F3EDE2', stock_quantity: 10 },
+      { id: 1002, size: '٥٠٠ مل', color_name: 'حليبي', color_hex: '#F3EDE2', stock_quantity: 8 },
     ],
   },
   {
     id: 11,
-    title: 'سليبر مخمل ناعم',
+    title: 'فستان نسائي أنيق',
     description:
-      'سليبر من المخمل الناعم بنعل مريح، رفيقك المثالي لأيام الراحة الدافئة في المنزل.',
-    category_id: 'home',
-    images: [img('6632921'), img('6862854')],
-    price: 290,
-    old_price: 380,
+      'فستان بقصة انسيابية وتفاصيل هادئة يمنحك إطلالة أنيقة للمناسبات والطلعات اليومية.',
+    category_id: 'fashion',
+    images: [img('25355739'), img('27408060')],
+    price: 790,
+    old_price: 950,
     rating: 4.6,
     reviews_count: 16,
     specs: {
-      fabric: 'مخمل ناعم بنعل قطني مبطن',
-      care: 'غسيل يدوي بماء بارد، يجف في الظل',
+      fabric: 'قماش ناعم بانسيابية مريحة',
+      care: 'غسيل لطيف بماء بارد وتجفيف في الظل',
       shipping: 'شحن خلال ٣ - ٥ أيام عمل',
-      origin: 'تصميم حصري من الجوهرة',
+      origin: 'اختيار حصري من الجوهرة',
     },
     variations: [
       { id: 1101, size: 'S', color_name: 'بيج', color_hex: '#D6C5B3', stock_quantity: 6 },
@@ -402,23 +395,23 @@ export const products: Product[] = [
   },
   {
     id: 12,
-    title: 'طقم راحة منزلي',
+    title: 'طقم أطفال يومي',
     description:
-      'طقم منزلي يجمع البطانية الناعمة والسليبر المريح، هدية مثالية أو معالج لنفسك في الأمسيات الهادئة.',
-    category_id: 'home',
-    images: [img('10625159'), img('40449262')],
+      'طقم مريح للأطفال بخامة ناعمة وقصة عملية تناسب الحركة والأنشطة اليومية.',
+    category_id: 'fashion',
+    images: [img('3661355'), img('3661389')],
     price: 640,
     rating: 4.7,
     reviews_count: 9,
     specs: {
-      fabric: 'بطانية قطنية مبطنة + سليبر مخمل',
-      care: 'غسيل آلي على برنامج ناعم',
+      fabric: 'قطن ناعم ومريح للبشرة',
+      care: 'غسيل آلي على برنامج لطيف',
       shipping: 'شحن خلال ٣ - ٥ أيام عمل',
-      origin: 'تجميعة حصرية من الجوهرة',
+      origin: 'اختيار حصري من الجوهرة',
     },
     variations: [
-      { id: 1201, size: 'مقاس واحد', color_name: 'كريمي', color_hex: '#F3EDE2', stock_quantity: 4 },
-      { id: 1202, size: 'مقاس واحد', color_name: 'بني كراميل', color_hex: '#A9744F', stock_quantity: 3 },
+      { id: 1201, size: '٢ - ٤ سنوات', color_name: 'كريمي', color_hex: '#F3EDE2', stock_quantity: 4 },
+      { id: 1202, size: '٤ - ٦ سنوات', color_name: 'بني كراميل', color_hex: '#A9744F', stock_quantity: 3 },
     ],
   },
 ];
@@ -434,8 +427,8 @@ export const reviews: Review[] = [
   { id: 8, product_id: 8, author: 'خديجة ب.', rating: 5, comment: 'عبق العطر راقي وثابت من الصباح للمساء. وصلني بتغليف هدية.', date: '٢٠٢٦-١٢-٠٣' },
   { id: 9, product_id: 8, author: 'سلمى ط.', rating: 4, comment: 'ريحة حلوة جداً، أتمنى يوفروا حجم أكبر من ١٠٠ مل.', date: '٢٠٢٦-١١-٢٥' },
   { id: 10, product_id: 9, author: 'ريم ن.', rating: 5, comment: 'الكريم مخملي على البشرة وريحته هادية. هعيد شراءه أكيد.', date: '٢٠٢٦-١٢-٠٥' },
-  { id: 11, product_id: 11, author: 'فاطمة ح.', rating: 4, comment: 'السليبر مريح ودافي، مقاسه مطابق للجدول.', date: '٢٠٢٦-١١-٢٨' },
-  { id: 12, product_id: 12, author: 'ليلى ع.', rating: 5, comment: 'الطقم جمل جداً والبطانية ناعمة. اشتريته هدية لأمي وعجبتها.', date: '٢٠٢٦-١٢-٠٢' },
+  { id: 11, product_id: 11, author: 'فاطمة ح.', rating: 4, comment: 'قصة الفستان جميلة والخامة مريحة طوال اليوم.', date: '٢٠٢٦-١١-٢٨' },
+  { id: 12, product_id: 12, author: 'ليلى ع.', rating: 5, comment: 'طقم الأطفال ناعم ومريح، والمقاس مناسب تماماً.', date: '٢٠٢٦-١٢-٠٢' },
 ];
 
 export function getProduct(id: number): Product | undefined {

@@ -1,13 +1,12 @@
 'use client';
 
-import { motion, type HTMLMotionProps } from 'framer-motion';
+import { motion, useReducedMotion, type HTMLMotionProps } from 'framer-motion';
 import Link from 'next/link';
 
-const viewport = { once: true, amount: 0.15 } as const;
+const viewport = { once: true, amount: 'some' as const };
+const editorialEase = [0.22, 1, 0.36, 1] as const;
 
-const FAST_EASE = [0.22, 1, 0.36, 1] as const;
-
-export function FadeInUp({
+export function EditorialReveal({
   children,
   delay = 0,
   className,
@@ -16,20 +15,22 @@ export function FadeInUp({
   delay?: number;
   className?: string;
 }) {
+  const reduceMotion = useReducedMotion();
+
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 20 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={viewport}
-      transition={{ duration: 0.22, delay, ease: FAST_EASE }}
+      transition={{ duration: reduceMotion ? 0 : 0.65, delay, ease: editorialEase }}
     >
       {children}
     </motion.div>
   );
 }
 
-export function StaggerContainer({
+export function StaggerGrid({
   children,
   className,
   stagger = 0.08,
@@ -38,35 +39,44 @@ export function StaggerContainer({
   className?: string;
   stagger?: number;
 }) {
+  const reduceMotion = useReducedMotion();
+
   return (
     <motion.div
       className={className}
       initial="hidden"
       whileInView="show"
       viewport={viewport}
-      variants={{ hidden: {}, show: { transition: { staggerChildren: stagger } } }}
+      variants={{
+        hidden: {},
+        show: {
+          transition: { staggerChildren: reduceMotion ? 0 : stagger },
+        },
+      }}
     >
       {children}
     </motion.div>
   );
 }
 
-export function StaggerItem({
+export function StaggerCard({
   children,
   className,
 }: {
   children: React.ReactNode;
   className?: string;
 }) {
+  const reduceMotion = useReducedMotion();
+
   return (
     <motion.div
       className={className}
       variants={{
-        hidden: { opacity: 0, y: 16 },
+        hidden: reduceMotion ? { opacity: 1 } : { opacity: 0, y: 14 },
         show: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.2, ease: FAST_EASE },
+          transition: { duration: reduceMotion ? 0 : 0.55, ease: editorialEase },
         },
       }}
     >
@@ -82,19 +92,25 @@ export function MagneticCard({
   children: React.ReactNode;
   className?: string;
 }) {
+  const reduceMotion = useReducedMotion();
+
   return (
     <motion.div
       className={`group relative ${className ?? ''}`}
-      whileHover={{ y: -4 }}
-      transition={{ type: 'spring', stiffness: 500, damping: 32 }}
+      whileHover={reduceMotion ? undefined : { y: -4 }}
+      transition={{ type: 'spring', stiffness: 320, damping: 30 }}
     >
       {children}
     </motion.div>
   );
 }
 
-type TactileButtonProps = Omit<HTMLMotionProps<'button'>, 'ref'> & {
+type TactileButtonProps = Omit<HTMLMotionProps<'button'>, 'ref' | 'children' | 'onClick'> & {
+  children: React.ReactNode;
   href?: string;
+  onClick?: (
+    event: React.MouseEvent<HTMLButtonElement | HTMLAnchorElement>
+  ) => void;
 };
 
 export function TactileButton({
@@ -106,25 +122,32 @@ export function TactileButton({
   whileTap,
   ...rest
 }: TactileButtonProps) {
-  const inner = (
+  const reduceMotion = useReducedMotion();
+  const button = (
     <motion.button
       type="button"
       className={className}
-      whileHover={whileHover ?? { scale: 1.02 }}
-      whileTap={whileTap ?? { scale: 0.97 }}
-      transition={{ type: 'spring', stiffness: 600, damping: 30 }}
+      whileHover={reduceMotion ? undefined : whileHover ?? { scale: 1.02 }}
+      whileTap={reduceMotion ? undefined : whileTap ?? { scale: 0.98 }}
+      transition={{ type: 'spring', stiffness: 420, damping: 30 }}
       onClick={onClick}
+      {...rest}
     >
       {children}
     </motion.button>
   );
+
   if (href) {
     return (
-      <Link href={href} className="inline-block">
-        {inner}
+      <Link href={href} className={className} onClick={onClick}>
+        {children}
       </Link>
     );
   }
-  return inner;
+
+  return button;
 }
 
+export const FadeInUp = EditorialReveal;
+export const StaggerContainer = StaggerGrid;
+export const StaggerItem = StaggerCard;

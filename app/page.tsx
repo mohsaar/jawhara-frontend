@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import {
@@ -36,14 +37,15 @@ export default function Home() {
       {/* ===== Hero ===== */}
       <section className="relative flex min-h-[100svh] items-center overflow-hidden">
         <div className="absolute inset-0">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src={heroImage}
             alt="تشكيلة الجوهرة الراقية"
-            className="h-full w-full object-cover"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-l from-charcoal/90 via-charcoal/65 to-charcoal/35" />
-          <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/25 to-charcoal/45" />
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-5 lg:px-8">
@@ -55,7 +57,7 @@ export default function Home() {
           >
             <Sparkles className="h-4 w-4 text-champagne" />
             <span className="text-sm font-medium text-ivory">
-              تشكيلة خريف / شتاء ٢٠٢٦ — إكسسوارات وطرح وعناية وصلت حديثاً
+              أزياء نسائية وأطفال، مجوهرات وعناية — اختيارات الجوهرة الجديدة
             </span>
           </motion.div>
 
@@ -76,8 +78,8 @@ export default function Home() {
               transition={{ duration: 0.8, delay: 0.4 }}
               className="mt-5 max-w-xl text-base leading-relaxed text-ivory/90 sm:text-lg"
             >
-              تشكيلة مختارة من الإكسسوارات والطرح، ومنتجات العناية والجمال —
-              لمسات راقية تصنع فرقاً في كل تفصيلة.
+              اختيارات أنيقة من الأزياء النسائية وملابس الأطفال والمجوهرات، إلى جانب
+              العناية بالجسم والعطور — لمسات راقية لكل يوم.
             </motion.p>
 
             <motion.div
@@ -88,16 +90,18 @@ export default function Home() {
             >
               <Link
                 href="/shop"
+                prefetch
                 className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-champagne-gradient px-8 py-4 text-base font-bold text-white shadow-warm transition-transform duration-150 hover:scale-[1.03] active:scale-[0.98]"
               >
                 تسوّقي التشكيلة
                 <ArrowLeft className="h-5 w-5 transition-transform duration-150 group-hover:-translate-x-1" />
               </Link>
               <Link
-                href="/shop?category=accessories"
+                href="/shop?category=fashion"
+                prefetch
                 className="inline-flex items-center justify-center rounded-full border border-ivory/40 bg-white/10 px-8 py-4 text-base font-bold text-ivory backdrop-blur transition-colors duration-150 hover:border-champagne hover:text-champagne"
               >
-                الإكسسوارات والمجوهرات
+                أزياء وطرح ومنتجات أطفال
               </Link>
             </motion.div>
           </div>
@@ -157,14 +161,16 @@ export default function Home() {
             <StaggerItem key={cat.id}>
               <Link
                 href={`/shop?category=${cat.id}`}
+                prefetch
                 className="group relative block overflow-hidden rounded-3xl"
               >
-                <div className="aspect-[3/4]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                <div className="relative aspect-[3/4]">
+                  <Image
                     src={cat.image}
                     alt={cat.name}
-                    className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
+                    fill
+                    sizes="(max-width: 1024px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-200 group-hover:scale-105"
                   />
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/20 to-transparent" />
@@ -198,6 +204,7 @@ export default function Home() {
             </div>
             <Link
               href="/shop"
+              prefetch
               className="group inline-flex items-center gap-2 rounded-full border border-charcoal/15 px-5 py-2.5 text-sm font-bold text-charcoal transition-colors hover:border-champagne hover:text-champagne-dark"
             >
               عرض الكل
@@ -252,10 +259,12 @@ export default function Home() {
 
           <FadeInUp delay={0.15} className="relative hidden lg:block">
             <div className="overflow-hidden rounded-[2rem]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src="https://images.pexels.com/photos/28808301/pexels-photo-28808301.jpeg?auto=compress&cs=tinysrgb&w=900"
                 alt="تفاصيل من تشكيلة الجوهرة"
+                width={900}
+                height={1125}
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className="aspect-[4/5] w-full object-cover"
               />
             </div>

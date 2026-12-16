@@ -1,12 +1,14 @@
 'use client';
 
+import { memo } from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Heart, Eye, ShoppingBag } from 'lucide-react';
 import Link from 'next/link';
 import { useStore } from '@/context/store-context';
 import { discountPercent, formatPrice, type Product } from '@/lib/mock-data';
 
-export default function ProductCard({
+function ProductCard({
   product,
   onQuickView,
 }: {
@@ -20,25 +22,32 @@ export default function ProductCard({
 
   return (
     <motion.div
-      whileHover={{ y: -6 }}
-      transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+      whileHover={{ y: -4 }}
+      transition={{ type: 'spring', stiffness: 320, damping: 30 }}
       className="group relative flex flex-col overflow-hidden rounded-3xl border border-border bg-card"
     >
       <div className="relative aspect-[3/4] overflow-hidden bg-secondary">
-        <Link href={`/products/${product.id}`} aria-label={product.title}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+        <Link
+          href={`/products/${product.id}`}
+          prefetch
+          aria-label={product.title}
+          className="absolute inset-0"
+        >
+          <Image
             src={product.images[0]}
             alt={product.title}
-            className="h-full w-full object-cover transition-transform duration-200 ease-out group-hover:scale-105"
+            fill
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035]"
           />
           {product.images[1] && (
-            /* eslint-disable-next-line @next/next/no-img-element */
-            <img
+            <Image
               src={product.images[1]}
               alt=""
               aria-hidden
-              className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+              fill
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+              className="object-cover opacity-0 transition-opacity duration-200 group-hover:opacity-100"
             />
           )}
         </Link>
@@ -58,7 +67,7 @@ export default function ProductCard({
         </div>
 
         {/* Actions */}
-        <div className="absolute left-3 top-3 flex flex-col gap-2 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+        <div className="absolute left-3 top-3 flex flex-col gap-2 opacity-100 transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
           <button
             onClick={() => toggleWishlist(product.id)}
             aria-label="أضيفي إلى المفضلة"
@@ -70,26 +79,31 @@ export default function ProductCard({
           >
             <Heart className={`h-4 w-4 ${fav ? 'fill-current' : ''}`} />
           </button>
+        </div>
+
+        {/* Quick add and quick view */}
+        <div className="absolute inset-x-3 bottom-3 flex translate-y-0 items-center gap-2 opacity-100 transition-all duration-300 sm:translate-y-2 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 sm:group-focus-within:translate-y-0 sm:group-focus-within:opacity-100">
+          <button
+            type="button"
+            onClick={() => firstVar && addToCart(product.id, firstVar.id)}
+            disabled={!firstVar}
+            className="flex min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-charcoal/90 py-2.5 text-xs font-bold text-ivory backdrop-blur disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            <ShoppingBag className="h-4 w-4 shrink-0" />
+            <span className="truncate">{firstVar ? 'إضافة سريعة إلى السلة' : 'نفذت الكمية'}</span>
+          </button>
           {onQuickView && (
             <button
+              type="button"
               onClick={() => onQuickView(product)}
-              aria-label="عرض سريع"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-white/80 text-charcoal backdrop-blur transition-colors hover:border-champagne hover:text-champagne-dark"
+              aria-label={`عرض سريع: ${product.title}`}
+              className="flex shrink-0 items-center justify-center gap-1.5 rounded-full border border-white/40 bg-white/90 px-3 py-2.5 text-xs font-bold text-charcoal backdrop-blur transition-colors hover:border-champagne hover:text-champagne-dark"
             >
               <Eye className="h-4 w-4" />
+              <span>عرض سريع</span>
             </button>
           )}
         </div>
-
-        {/* Quick add */}
-        <button
-          onClick={() => firstVar && addToCart(product.id, firstVar.id)}
-          disabled={!firstVar}
-          className="absolute inset-x-3 bottom-3 flex translate-y-3 items-center justify-center gap-2 rounded-full bg-charcoal/90 py-2.5 text-xs font-bold text-ivory opacity-0 backdrop-blur transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          <ShoppingBag className="h-4 w-4" />
-          {firstVar ? 'إضافة سريعة إلى السلة' : 'نفذت الكمية'}
-        </button>
       </div>
 
       <div className="flex flex-1 flex-col p-4">
@@ -120,3 +134,5 @@ export default function ProductCard({
     </motion.div>
   );
 }
+
+export default memo(ProductCard);
