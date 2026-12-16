@@ -9,12 +9,13 @@ import QuickViewModal from '@/components/quick-view-modal';
 import { StaggerContainer, StaggerItem } from '@/components/motion-primitives';
 import type { Product as ProductType } from '@/lib/mock-data';
 
-type SortKey = 'newest' | 'price-asc' | 'price-desc';
+type SortKey = 'best-selling' | 'newest' | 'price-asc' | 'price-desc';
 
 const sortOptions: { key: SortKey; label: string }[] = [
+  { key: 'best-selling', label: 'الأكثر مبيعاً' },
   { key: 'newest', label: 'الأحدث' },
-  { key: 'price-asc', label: 'السعر الأقل' },
-  { key: 'price-desc', label: 'السعر الأعلى' },
+  { key: 'price-asc', label: 'الأقل سعراً' },
+  { key: 'price-desc', label: 'الأعلى سعراً' },
 ];
 
 const catalogMinPrice = Math.min(...products.map((product) => product.price));
@@ -128,6 +129,10 @@ function ShopContent() {
     );
     const q = search.trim();
     if (q) list = list.filter((p) => p.title.includes(q) || p.description.includes(q));
+    if (sort === 'best-selling') {
+      list.sort((a, b) => b.reviews_count - a.reviews_count || b.rating - a.rating);
+    }
+    if (sort === 'newest') list.sort((a, b) => b.id - a.id);
     if (sort === 'price-asc') list.sort((a, b) => a.price - b.price);
     if (sort === 'price-desc') list.sort((a, b) => b.price - a.price);
     return list;
@@ -323,7 +328,7 @@ function ShopContent() {
   );
 
   return (
-    <div className="shop-catalog mx-auto max-w-7xl bg-background px-5 pb-24 pt-28 lg:px-8">
+    <div className="shop-catalog mx-auto max-w-7xl bg-background px-5 pb-20 pt-28 md:pb-0 lg:px-8">
       {/* Header */}
       <div className="mb-8">
         <h1 className="font-cairo text-3xl font-extrabold text-charcoal sm:text-4xl">
@@ -499,7 +504,7 @@ export default function ShopPage() {
   return (
     <Suspense
   fallback={
-        <div className="mx-auto max-w-7xl px-5 pb-24 pt-28 lg:px-8">
+        <div className="mx-auto max-w-7xl px-5 pb-20 pt-28 md:pb-0 lg:px-8">
           <div className="h-10 w-40 animate-pulse rounded-xl bg-secondary" />
         </div>
       }

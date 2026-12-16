@@ -118,7 +118,7 @@ export default function ProductDetailsPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-5 pb-24 pt-28 lg:px-8">
+    <div className="mx-auto max-w-7xl px-5 pb-20 pt-28 md:pb-0 lg:px-8">
       {/* Breadcrumb */}
       <nav className="mb-8 flex items-center gap-2 text-xs text-muted-foreground">
         <Link href="/" className="hover:text-champagne-dark">
@@ -422,12 +422,15 @@ export default function ProductDetailsPage() {
 
       {/* Related */}
       <section className="mt-20">
-        <FadeInUp>
+        <FadeInUp viewport={{ once: true, amount: 'some' }}>
           <h2 className="mb-8 font-cairo text-2xl font-extrabold text-charcoal">
             قد يعجبك أيضاً
           </h2>
         </FadeInUp>
-        <StaggerContainer className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+        <StaggerContainer
+          className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4"
+          viewport={{ once: true, amount: 'some' }}
+        >
           {products
             .filter((p) => p.id !== product.id && p.category_id === product.category_id)
             .slice(0, 4)

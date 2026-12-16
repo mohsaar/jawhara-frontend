@@ -48,20 +48,6 @@ export default function ProductCard({
           )}
         </Link>
 
-        {/* Badges */}
-        <div className="absolute right-3 top-3 flex flex-col gap-1.5">
-          {off && (
-            <span className="rounded-full bg-champagne px-2.5 py-1 text-xs font-bold text-white shadow">
-              خصم {off}٪
-            </span>
-          )}
-          {product.is_new && (
-            <span className="rounded-full bg-charcoal px-2.5 py-1 text-[11px] font-bold text-ivory shadow">
-              جديد
-            </span>
-          )}
-        </div>
-
         {/* Actions */}
         <div className="absolute left-2 top-2 flex flex-col gap-1.5 opacity-100 transition-opacity duration-200 md:left-3 md:top-3 md:gap-2 md:opacity-0 md:group-hover:opacity-100">
           <button
@@ -89,6 +75,18 @@ export default function ProductCard({
       </div>
 
       <div className="flex flex-1 flex-col p-3 sm:p-4">
+        <div className="mb-2 flex min-h-6 flex-wrap items-center gap-1.5">
+          {off && (
+            <span className="rounded-full border border-champagne/20 bg-champagne/10 px-2 py-0.5 text-[11px] font-bold text-champagne-dark">
+              خصم {off}٪
+            </span>
+          )}
+          {product.is_new && (
+            <span className="rounded-full bg-charcoal px-2 py-0.5 text-[11px] font-bold text-ivory">
+              جديد
+            </span>
+          )}
+        </div>
         <Link
           href={`/products/${product.id}`}
           className="line-clamp-2 min-h-[2.75rem] font-cairo text-sm font-bold leading-snug text-charcoal transition-colors hover:text-champagne-dark sm:text-base"
