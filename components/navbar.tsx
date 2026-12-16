@@ -102,10 +102,9 @@ export default function Navbar() {
                 >
                   {link.label}
                   {active && (
-                    <motion.span
-                      layoutId="nav-underline"
+                    <span
+                      aria-hidden="true"
                       className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-champagne"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
                 </Link>
