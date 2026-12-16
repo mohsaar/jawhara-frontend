@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { Heart, Eye, ShoppingBag } from 'lucide-react';
 import Link from 'next/link';
 import { useStore } from '@/context/store-context';
@@ -23,12 +22,10 @@ export default function ProductCard({
   const firstVar = product.variations.find((v) => v.stock_quantity > 0);
 
   return (
-    <motion.div
-      whileHover={animateHover ? { y: -4 } : undefined}
-      transition={animateHover ? { type: 'spring', stiffness: 260, damping: 24 } : undefined}
-      className="group relative flex flex-col overflow-hidden rounded-3xl border border-border bg-card"
+    <div
+      className={`group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card transition-all duration-200 ${animateHover ? 'hover:-translate-y-1 hover:shadow-md' : ''}`}
     >
-      <div className="relative aspect-[3/4] overflow-hidden bg-secondary">
+      <div className="relative aspect-[4/5] overflow-hidden bg-secondary">
         <Link href={`/products/${product.id}`} aria-label={product.title}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -36,7 +33,7 @@ export default function ProductCard({
             alt={product.title}
             loading={imageLoading}
             decoding={imageLoading === 'lazy' ? 'async' : undefined}
-            className="h-full w-full object-cover transition-transform duration-200 ease-out group-hover:scale-105"
+            className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
           />
           {product.images[1] && (
             /* eslint-disable-next-line @next/next/no-img-element */
@@ -94,7 +91,7 @@ export default function ProductCard({
       <div className="flex flex-1 flex-col p-3 sm:p-4">
         <Link
           href={`/products/${product.id}`}
-          className="font-cairo text-sm font-bold leading-snug text-charcoal transition-colors hover:text-champagne-dark sm:text-base"
+          className="line-clamp-2 min-h-[2.75rem] font-cairo text-sm font-bold leading-snug text-charcoal transition-colors hover:text-champagne-dark sm:text-base"
         >
           {product.title}
         </Link>
@@ -105,7 +102,7 @@ export default function ProductCard({
           </span>
           <span>({product.reviews_count.toLocaleString('ar-EG')})</span>
         </div>
-        <div className="mt-2 flex flex-col items-start gap-0.5 sm:flex-row sm:items-baseline sm:gap-2">
+        <div className="mt-2 flex min-h-[3.25rem] flex-col items-start justify-start gap-0.5 sm:flex-row sm:items-baseline sm:gap-2">
           <span className="font-tajawal text-sm font-bold text-champagne-dark sm:text-base">
             {formatPrice(product.price)}
           </span>
@@ -120,12 +117,12 @@ export default function ProductCard({
           onClick={() => firstVar && addToCart(product.id, firstVar.id)}
           disabled={!firstVar}
           aria-label={firstVar ? `إضافة ${product.title} إلى السلة` : `${product.title} نفذ من المخزون`}
-          className="mt-3 flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl border border-border bg-secondary/70 px-2 text-xs font-bold text-charcoal transition-colors hover:border-champagne hover:bg-champagne/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
+          className="mt-auto flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl border border-border bg-secondary/70 px-2 text-xs font-bold text-charcoal transition-colors hover:border-champagne hover:bg-champagne/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
         >
           <ShoppingBag className="size-4 shrink-0" aria-hidden="true" />
           <span className="truncate">{firstVar ? 'إضافة للسلة' : 'نفذت الكمية'}</span>
         </button>
       </div>
-    </motion.div>
+    </div>
   );
 }
