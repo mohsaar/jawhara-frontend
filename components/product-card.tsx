@@ -58,7 +58,7 @@ export default function ProductCard({
         </div>
 
         {/* Actions */}
-        <div className="absolute left-3 top-3 flex flex-col gap-2 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+        <div className="absolute left-2 top-2 flex flex-col gap-1.5 opacity-100 transition-opacity duration-200 md:left-3 md:top-3 md:gap-2 md:opacity-0 md:group-hover:opacity-100">
           <button
             onClick={() => toggleWishlist(product.id)}
             aria-label="أضيفي إلى المفضلة"
@@ -85,14 +85,14 @@ export default function ProductCard({
         <button
           onClick={() => firstVar && addToCart(product.id, firstVar.id)}
           disabled={!firstVar}
-          className="absolute inset-x-3 bottom-3 flex translate-y-3 items-center justify-center gap-2 rounded-full bg-charcoal/90 py-2.5 text-xs font-bold text-ivory opacity-0 backdrop-blur transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-60"
+          className="absolute inset-x-2 bottom-2 flex translate-y-0 items-center justify-center gap-1.5 rounded-full bg-charcoal/90 py-2 text-[11px] font-bold text-ivory opacity-100 backdrop-blur transition-all duration-200 md:inset-x-3 md:bottom-3 md:translate-y-3 md:py-2.5 md:text-xs md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-60"
         >
           <ShoppingBag className="h-4 w-4" />
           {firstVar ? 'إضافة سريعة إلى السلة' : 'نفذت الكمية'}
         </button>
       </div>
 
-      <div className="flex flex-1 flex-col p-4">
+      <div className="flex flex-1 flex-col p-3 sm:p-4">
         <Link
           href={`/products/${product.id}`}
           className="font-cairo text-sm font-bold leading-snug text-charcoal transition-colors hover:text-champagne-dark sm:text-base"

@@ -20,9 +20,9 @@ const tajawal = Tajawal({
 });
 
 export const metadata: Metadata = {
-  title: 'الجوهرة | Jawhara — إكسسوارات وطرح وعناية',
+  title: 'الجوهرة | Jawhara — أزياء وطرح ومجوهرات وعناية',
   description:
-    'الجوهرة — دار أزياء راقية تقدّم إكسسوارات ومجوهرات، طرح وشالات، منتجات عناية وعطور، ومستلزمات منزلية بلمسة عصرية فاخرة',
+    'الجوهرة — أزياء وطرح ومنتجات أطفال، مجوهرات وإكسسوارات، وعناية وعطور مختارة بعناية.',
   openGraph: {
     title: 'الجوهرة | Jawhara',
     description: 'دار أزياء راقية بلمسة عصرية',
@@ -35,12 +35,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ar" dir="rtl" className={`${cairo.variable} ${tajawal.variable}`}>
+    <html lang="ar" dir="rtl" className={`${cairo.variable} ${tajawal.variable} bg-[#FAF8F5]`}>
       <body className="font-tajawal antialiased">
         <StoreProvider>
           <div className="flex min-h-screen flex-col">
             <Navbar />
-            <main className="flex-1">{children}</main>
+            <main className="flex-1 pb-20 md:pb-0">{children}</main>
             <Footer />
           </div>
           <CartDrawer />

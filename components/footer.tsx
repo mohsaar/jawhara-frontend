@@ -6,7 +6,7 @@ const shopLinks = [
   { label: 'إكسسوارات ومجوهرات', href: '/shop?category=accessories' },
   { label: 'طرح وشالات', href: '/shop?category=scarves' },
   { label: 'عناية وعطور', href: '/shop?category=care' },
-  { label: 'سليبر ومنتجات منزلية', href: '/shop?category=home' },
+  { label: 'منتجات أطفال', href: '/shop?category=children' },
 ];
 
 const serviceLinks = [
@@ -20,7 +20,7 @@ const serviceLinks = [
 export default function Footer() {
   return (
     <footer className="bg-charcoal text-ivory/80">
-      <div className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
+      <div className="mx-auto max-w-7xl px-5 py-16 pb-[calc(5rem+env(safe-area-inset-bottom))] lg:px-8 md:pb-16">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div>
@@ -38,8 +38,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-sm leading-relaxed text-ivory/75">
-              دار أزياء راقية تقدّم إكسسوارات وطرحاً فاخرة، ومنتجات عناية
-              بجسمك ومنزلك — لمسات مختارة بعناية لتجعل كل يوم أجمل.
+              تشكيلة مختارة من الأزياء والطرح ومنتجات الأطفال، والمجوهرات والإكسسوارات، والعناية والعطور — تفاصيل جميلة لكل يوم.
             </p>
             <div className="mt-5 flex items-center gap-3">
               {[Instagram, Facebook, Twitter].map((Icon, i) => (

@@ -4,53 +4,53 @@
 
 @layer base {
   :root {
-    --background: 250 248 245;
-    --foreground: 31 29 28;
-    --card: 255 255 255;
-    --card-foreground: 31 29 28;
-    --popover: 255 255 255;
-    --popover-foreground: 31 29 28;
-    --primary: 31 29 28;
-    --primary-foreground: 250 248 245;
-    --secondary: 245 241 235;
-    --secondary-foreground: 31 29 28;
-    --muted: 240 236 229;
-    --muted-foreground: 87 83 78;
-    --accent: 184 134 107;
-    --accent-foreground: 255 255 255;
-    --destructive: 186 42 58;
-    --destructive-foreground: 255 255 255;
-    --border: 234 228 220;
-    --input: 234 228 220;
-    --ring: 184 134 107;
+    --background: 40 33% 97%;
+    --foreground: 30 5% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 30 5% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 30 5% 12%;
+    --primary: 30 5% 12%;
+    --primary-foreground: 40 33% 97%;
+    --secondary: 36 31% 94%;
+    --secondary-foreground: 30 5% 12%;
+    --muted: 38 24% 92%;
+    --muted-foreground: 33 5% 32%;
+    --accent: 28 40% 43%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 354 63% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 35 24% 89%;
+    --input: 35 24% 89%;
+    --ring: 28 40% 43%;
     --radius: 0.75rem;
-    --charcoal: 31 29 28;
-    --espresso: 59 52 42;
-    --ivory: 250 248 245;
-    --champagne: 166 115 88;
-    --champagne-light: 184 134 107;
-    --champagne-dark: 143 95 71;
+    --charcoal: 30 5% 12%;
+    --espresso: 38 17% 20%;
+    --ivory: 40 33% 97%;
+    --champagne: 28 40% 43%;
+    --champagne-light: 28 31% 56%;
+    --champagne-dark: 28 42% 33%;
   }
   .dark {
-    --background: 31 29 28;
-    --foreground: 245 242 235;
-    --card: 41 37 30;
-    --card-foreground: 245 242 235;
-    --popover: 41 37 30;
-    --popover-foreground: 245 242 235;
-    --primary: 250 248 245;
-    --primary-foreground: 31 29 28;
-    --secondary: 59 52 42;
-    --secondary-foreground: 245 242 235;
-    --muted: 59 52 42;
-    --muted-foreground: 168 160 146;
-    --accent: 184 134 107;
-    --accent-foreground: 31 29 28;
-    --destructive: 220 70 80;
-    --destructive-foreground: 255 255 255;
-    --border: 74 66 55;
-    --input: 74 66 55;
-    --ring: 184 134 107;
+    --background: 30 5% 12%;
+    --foreground: 43 25% 94%;
+    --card: 40 16% 14%;
+    --card-foreground: 43 25% 94%;
+    --popover: 40 16% 14%;
+    --popover-foreground: 43 25% 94%;
+    --primary: 40 33% 97%;
+    --primary-foreground: 30 5% 12%;
+    --secondary: 38 17% 20%;
+    --secondary-foreground: 43 25% 94%;
+    --muted: 38 17% 20%;
+    --muted-foreground: 44 11% 62%;
+    --accent: 28 40% 43%;
+    --accent-foreground: 30 5% 12%;
+    --destructive: 356 69% 57%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 36 15% 25%;
+    --input: 36 15% 25%;
+    --ring: 28 40% 43%;
   }
 }
 
@@ -87,9 +87,9 @@
   .bg-champagne-gradient {
     background: linear-gradient(
       135deg,
-      hsl(18 30% 40%) 0%,
-      hsl(20 33% 55%) 50%,
-      hsl(18 30% 46%) 100%
+      hsl(28 40% 30%) 0%,
+      hsl(29 37% 42%) 50%,
+      hsl(28 40% 34%) 100%
     );
   }
   .text-gradient-champagne {

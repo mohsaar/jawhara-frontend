@@ -55,7 +55,7 @@ export default function Home() {
           >
             <Sparkles className="h-4 w-4 text-champagne" />
             <span className="text-sm font-medium text-ivory">
-              تشكيلة خريف / شتاء ٢٠٢٦ — إكسسوارات وطرح وعناية وصلت حديثاً
+              أزياء وطرح ومجوهرات وعناية — اختيارات الجوهرة
             </span>
           </motion.div>
 
@@ -76,8 +76,8 @@ export default function Home() {
               transition={{ duration: 0.8, delay: 0.4 }}
               className="mt-5 max-w-xl text-base leading-relaxed text-ivory/90 sm:text-lg"
             >
-              تشكيلة مختارة من الإكسسوارات والطرح، ومنتجات العناية والجمال —
-              لمسات راقية تصنع فرقاً في كل تفصيلة.
+              أزياء وطرح ومنتجات أطفال، ومجوهرات وإكسسوارات، وعناية وعطور —
+              اختيارات أنيقة لتفاصيل يومك.
             </motion.p>
 
             <motion.div
@@ -152,9 +152,17 @@ export default function Home() {
           </h2>
         </FadeInUp>
 
-        <StaggerContainer className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <nav aria-label="تصفحي التصنيفات" className="mb-6 flex snap-x snap-mandatory gap-2 overflow-x-auto pb-2 lg:justify-center">
           {categories.map((cat) => (
-            <StaggerItem key={cat.id}>
+            <Link key={cat.id} href={`/shop?category=${cat.id}`} className="shrink-0 snap-start rounded-full border border-border bg-card px-4 py-2 text-sm font-bold text-charcoal transition-colors hover:border-champagne hover:text-champagne-dark">
+              {cat.name}
+            </Link>
+          ))}
+        </nav>
+
+        <StaggerContainer className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-4">
+          {categories.map((cat) => (
+            <StaggerItem key={cat.id} className="w-[72%] shrink-0 snap-start sm:w-[48%] md:w-auto">
               <Link
                 href={`/shop?category=${cat.id}`}
                 className="group relative block overflow-hidden rounded-3xl"
@@ -205,9 +213,9 @@ export default function Home() {
             </Link>
           </FadeInUp>
 
-          <StaggerContainer className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+          <StaggerContainer className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:gap-5 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-4">
             {trending.map((product) => (
-              <StaggerItem key={product.id}>
+              <StaggerItem key={product.id} className="w-[72%] shrink-0 snap-start sm:w-[46%] md:w-auto">
                 <ProductCard product={product} onQuickView={setQuickView} />
               </StaggerItem>
             ))}
@@ -227,9 +235,9 @@ export default function Home() {
               <span className="text-gradient-champagne"> معاصرة</span>
             </h2>
             <p className="mt-4 max-w-lg leading-relaxed text-ivory/70">
-              كل قطعة في الجوهرة تُختار بعناية من أجود الخامات، من إكسسوار
-              مصنوع يدوياً إلى شمعة صويا تضيء أمسياتك. نؤمن أن الجمال الحقيقي
-              يسكن في التفاصيل الصغيرة التي تحيط بك كل يوم.
+              كل قطعة في الجوهرة تُختار بعناية، من الأزياء والطرح إلى المجوهرات
+              والإكسسوارات، ومنتجات العناية والعطور. نؤمن أن الجمال الحقيقي
+              يسكن في التفاصيل التي تعبّر عنك كل يوم.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-8">
               {[

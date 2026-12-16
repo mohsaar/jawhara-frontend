@@ -132,22 +132,22 @@ export const categories: Category[] = [
   },
   {
     id: 'scarves',
-    name: 'طرح وشالات',
-    tagline: 'أقمشة حريرية ناعمة بلمسات راقية',
+    name: 'أزياء وطرح',
+    tagline: 'أقمشة حريرية وقطع أنيقة لكل يوم',
     image:
       'https://images.pexels.com/photos/33595151/pexels-photo-33595151.jpeg?auto=compress&cs=tinysrgb&w=800',
   },
   {
     id: 'care',
     name: 'عناية وعطور',
-    tagline: 'عطور ومخمريات وشموع بعبق فاخر',
+    tagline: 'عطور ومخمريات ومنتجات عناية مختارة',
     image:
       'https://images.pexels.com/photos/20591019/pexels-photo-20591019.jpeg?auto=compress&cs=tinysrgb&w=800',
   },
   {
-    id: 'home',
-    name: 'سليبر ومنتجات منزلية',
-    tagline: 'لمسات دافئة لمنزلك وراحتك',
+    id: 'children',
+    name: 'منتجات أطفال',
+    tagline: 'قطع مريحة وناعمة للصغار',
     image:
       'https://images.pexels.com/photos/6632921/pexels-photo-6632921.jpeg?auto=compress&cs=tinysrgb&w=800',
   },
@@ -175,7 +175,7 @@ export const products: Product[] = [
       origin: 'تصميم حصري من الجوهرة',
     },
     variations: [
-      { id: 101, size: 'مقاس واحد', color_name: 'ذهبي', color_hex: '#D4AF6A', stock_quantity: 10 },
+      { id: 101, size: 'مقاس واحد', color_name: 'ذهبي', color_hex: '#9A6B42', stock_quantity: 10 },
       { id: 102, size: 'مقاس واحد', color_name: 'فضي', color_hex: '#C0C0C8', stock_quantity: 6 },
       { id: 103, size: 'مقاس واحد', color_name: 'روز', color_hex: '#D8A48F', stock_quantity: 4 },
     ],
@@ -200,7 +200,7 @@ export const products: Product[] = [
     variations: [
       { id: 201, size: '٥٤', color_name: 'فضي', color_hex: '#C0C0C8', stock_quantity: 5 },
       { id: 202, size: '٥٦', color_name: 'فضي', color_hex: '#C0C0C8', stock_quantity: 8 },
-      { id: 203, size: '٥٨', color_name: 'ذهبي', color_hex: '#D4AF6A', stock_quantity: 3 },
+      { id: 203, size: '٥٨', color_name: 'ذهبي', color_hex: '#9A6B42', stock_quantity: 3 },
     ],
   },
   {
@@ -220,7 +220,7 @@ export const products: Product[] = [
       origin: 'تصميم حصري من الجوهرة',
     },
     variations: [
-      { id: 301, size: 'مقاس واحد', color_name: 'ذهبي', color_hex: '#D4AF6A', stock_quantity: 7 },
+      { id: 301, size: 'مقاس واحد', color_name: 'ذهبي', color_hex: '#9A6B42', stock_quantity: 7 },
       { id: 302, size: 'مقاس واحد', color_name: 'عاجي', color_hex: '#F0EAD8', stock_quantity: 0 },
     ],
   },
@@ -330,8 +330,8 @@ export const products: Product[] = [
       origin: 'تركيبة حصرية من الجوهرة',
     },
     variations: [
-      { id: 801, size: '١٠٠ مل', color_name: 'عنبري', color_hex: '#C9974B', stock_quantity: 9 },
-      { id: 802, size: '٥٠ مل', color_name: 'عنبري', color_hex: '#C9974B', stock_quantity: 12 },
+      { id: 801, size: '١٠٠ مل', color_name: 'بني دافئ', color_hex: '#9A6B42', stock_quantity: 9 },
+      { id: 802, size: '٥٠ مل', color_name: 'بني دافئ', color_hex: '#9A6B42', stock_quantity: 12 },
     ],
   },
   {
@@ -357,32 +357,32 @@ export const products: Product[] = [
   },
   {
     id: 10,
-    title: 'شمعة معطرة فاخرة',
+    title: 'عطر زهري فاخر',
     description:
-      'شمعة صويا طبيعية برائحة دافئة من الفانيليا والتوابل، تصنع أجواءً هادئة في ركنك المفضل.',
+      'عطر بنفحات زهرية ناعمة ولمسة مسك دافئة، بتركيبة أنيقة ترافقك من الصباح حتى المساء.',
     category_id: 'care',
-    images: [img('37023121'), img('3944496')],
-    price: 350,
+    images: [img('20591019'), img('20591026')],
+    price: 950,
     is_new: true,
     rating: 4.8,
     reviews_count: 11,
     specs: {
-      fabric: 'شمع صويا طبيعي — مدة احتراق حتى ٤٥ ساعة',
-      care: 'تُقص فتيلة الشمعة قبل كل إضاءة',
+      fabric: 'تركيبة عطرية مركزة بنفحات زهرية ومسك',
+      care: 'يُرش من مسافة مناسبة ويُحفظ بعيداً عن الشمس',
       shipping: 'شحن خلال ٣ - ٥ أيام عمل',
-      origin: 'صناعة يدوية حصرية للجوهرة',
+      origin: 'تركيبة حصرية من الجوهرة',
     },
     variations: [
-      { id: 1001, size: 'مقاس واحد', color_name: 'عنبري', color_hex: '#C9974B', stock_quantity: 10 },
-      { id: 1002, size: 'مقاس واحد', color_name: 'أبيض ثلجي', color_hex: '#F5F2EC', stock_quantity: 8 },
+      { id: 1001, size: '٥٠ مل', color_name: 'زجاجة شفافة', color_hex: '#D8D5D0', stock_quantity: 10 },
+      { id: 1002, size: '١٠٠ مل', color_name: 'زجاجة شفافة', color_hex: '#D8D5D0', stock_quantity: 8 },
     ],
   },
   {
-    id: 11,
-    title: 'سليبر مخمل ناعم',
-    description:
-      'سليبر من المخمل الناعم بنعل مريح، رفيقك المثالي لأيام الراحة الدافئة في المنزل.',
-    category_id: 'home',
+  id: 11,
+  title: 'سليبر أطفال مخملي ناعم',
+  description:
+  'سليبر أطفال بخامة مخملية ناعمة ونعل مريح، مناسب للحركة والراحة داخل المنزل.',
+  category_id: 'children',
     images: [img('6632921'), img('6862854')],
     price: 290,
     old_price: 380,
@@ -401,11 +401,11 @@ export const products: Product[] = [
     ],
   },
   {
-    id: 12,
-    title: 'طقم راحة منزلي',
-    description:
-      'طقم منزلي يجمع البطانية الناعمة والسليبر المريح، هدية مثالية أو معالج لنفسك في الأمسيات الهادئة.',
-    category_id: 'home',
+  id: 12,
+  title: 'طقم شتوي ناعم للأطفال',
+  description:
+  'طقم مريح للأطفال بخامات ناعمة وتفاصيل دافئة، مناسب لأيام الشتاء والراحة في المنزل.',
+  category_id: 'children',
     images: [img('10625159'), img('40449262')],
     price: 640,
     rating: 4.7,
