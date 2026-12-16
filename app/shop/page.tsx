@@ -62,6 +62,10 @@ function ShopContent() {
   }, []);
 
   useEffect(() => {
+    setCategory(searchParams.get('category') ?? 'all');
+  }, [searchParams]);
+
+  useEffect(() => {
     if (!filtersOpen) return;
 
     const previousFocus = document.activeElement as HTMLElement | null;
@@ -105,8 +109,11 @@ function ShopContent() {
 
   const filtered = useMemo(() => {
     let list = [...products];
-    if (category !== 'all')
-      list = list.filter((p) => p.category_id === category);
+    if (category === 'apparel') {
+      list = list.filter((product) => ['scarves', 'children'].includes(product.category_id));
+    } else if (category !== 'all') {
+      list = list.filter((product) => product.category_id === category);
+    }
     if (sizes.length || colors.length)
       list = list.filter((product) =>
         product.variations.some(
@@ -161,7 +168,7 @@ function ShopContent() {
           </span>
         </summary>
         <div className="mt-3 flex flex-wrap gap-2">
-          {[{ id: 'all', name: 'الكل' }, ...categories].map((item) => (
+          {[{ id: 'all', name: 'الكل' }, { id: 'apparel', name: 'أزياء وطرح ومنتجات أطفال' }, ...categories].map((item) => (
             <button
               key={item.id}
               type="button"
@@ -328,7 +335,7 @@ function ShopContent() {
       </div>
 
       <nav aria-label="تصفحي التصنيفات" className="no-scrollbar -mx-5 mb-5 flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain scroll-smooth px-5 pb-2 touch-pan-x lg:hidden">
-        {[{ id: 'all', name: 'الكل' }, ...categories].map((item) => (
+        {[{ id: 'all', name: 'الكل' }, { id: 'apparel', name: 'أزياء وطرح ومنتجات أطفال' }, { id: 'accessories', name: 'مجوهرات وإكسسوارات' }, { id: 'care', name: 'عناية وعطور' }].map((item) => (
           <button
             key={item.id}
             type="button"

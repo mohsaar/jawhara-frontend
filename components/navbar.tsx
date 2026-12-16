@@ -4,8 +4,9 @@ import { Suspense, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Heart, Search, ShoppingBag, User, Home, Store, Tags, ClipboardList, X } from 'lucide-react';
+import { Heart, Search, ShoppingBag, User, Home, Store, Tags, ClipboardList, X, ArrowLeft } from 'lucide-react';
 import { Command } from 'cmdk';
+import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from '@/components/ui/drawer';
 import { useStore } from '@/context/store-context';
 import { formatPrice, products } from '@/lib/mock-data';
 
@@ -20,6 +21,7 @@ const navLinks = [
 function NavbarContent() {
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [categoriesOpen, setCategoriesOpen] = useState(false);
   const [query, setQuery] = useState('');
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -123,10 +125,53 @@ function NavbarContent() {
             { label: 'طلباتي', href: '/orders', icon: ClipboardList },
           ].map((item) => {
             const active = isActive(item.href);
-            return <li key={item.label} className="flex-1"><Link href={item.href} aria-current={active ? 'page' : undefined} aria-label={item.href === '/wishlist' && wishlist.length > 0 ? `المفضلة، ${wishlist.length} عناصر` : undefined} className={`relative flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-medium transition-colors ${active ? 'font-bold text-[#9A6B42]' : 'text-[#57534E]'}`}><item.icon className="size-5" strokeWidth={active ? 2.3 : 1.8} />{item.href === '/wishlist' && wishlist.length > 0 && <span aria-hidden="true" className="absolute right-1/2 top-0 flex h-4 min-w-4 translate-x-4 items-center justify-center rounded-full bg-[#9A6B42] px-1 text-[10px] font-bold text-white">{wishlist.length}</span>}<span>{item.label}</span></Link></li>;
+            const className = `relative flex min-h-12 w-full flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-medium transition-colors ${active ? 'font-bold text-[#9A6B42]' : 'text-[#57534E]'}`;
+            return (
+              <li key={item.label} className="flex-1">
+                {item.label === 'التصنيفات' ? (
+                  <button type="button" aria-haspopup="dialog" aria-expanded={categoriesOpen} onClick={() => setCategoriesOpen(true)} className={className}>
+                    <item.icon className="size-5" strokeWidth={active ? 2.3 : 1.8} />
+                    <span>{item.label}</span>
+                  </button>
+                ) : (
+                  <Link href={item.href} aria-current={active ? 'page' : undefined} aria-label={item.href === '/wishlist' && wishlist.length > 0 ? `المفضلة، ${wishlist.length} عناصر` : undefined} className={className}>
+                    <item.icon className="size-5" strokeWidth={active ? 2.3 : 1.8} />
+                    {item.href === '/wishlist' && wishlist.length > 0 && <span aria-hidden="true" className="absolute right-1/2 top-0 flex h-4 min-w-4 translate-x-4 items-center justify-center rounded-full bg-[#9A6B42] px-1 text-[10px] font-bold text-white">{wishlist.length}</span>}
+                    <span>{item.label}</span>
+                  </Link>
+                )}
+              </li>
+            );
           })}
         </ul>
       </nav>
+
+      <Drawer open={categoriesOpen} onOpenChange={setCategoriesOpen}>
+        <DrawerContent dir="rtl" className="h-[80dvh] max-h-[80dvh] overflow-y-auto rounded-t-3xl border-border bg-background pb-[max(env(safe-area-inset-bottom),1rem)]">
+          <DrawerHeader className="px-5 pb-2 pt-4 text-right">
+            <DrawerTitle className="font-cairo text-xl font-bold text-charcoal">تصفحي حسب التصنيف</DrawerTitle>
+            <DrawerDescription className="text-sm text-muted-foreground">اختاري القسم المناسب لتظهر منتجاته</DrawerDescription>
+          </DrawerHeader>
+          <div className="flex flex-col gap-2 px-5 pb-4">
+            {[
+              { label: 'أزياء وطرح ومنتجات أطفال', value: 'apparel' },
+              { label: 'مجوهرات وإكسسوارات', value: 'accessories' },
+              { label: 'عناية وعطور', value: 'care' },
+              { label: 'الكل', value: 'all' },
+            ].map((category) => (
+              <Link
+                key={category.value}
+                href={`/shop?category=${category.value}`}
+                onClick={() => setCategoriesOpen(false)}
+                className="flex min-h-14 items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 text-sm font-semibold text-charcoal transition-colors hover:border-champagne hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
+              >
+                <span>{category.label}</span>
+                <ArrowLeft className="size-4 text-champagne-dark" aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+        </DrawerContent>
+      </Drawer>
 
       <AnimatePresence>
         {searchOpen && (

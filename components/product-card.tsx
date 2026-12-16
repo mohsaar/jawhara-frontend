@@ -89,15 +89,6 @@ export default function ProductCard({
           )}
         </div>
 
-        {/* Quick add */}
-        <button
-          onClick={() => firstVar && addToCart(product.id, firstVar.id)}
-          disabled={!firstVar}
-          className="absolute inset-x-2 bottom-2 flex translate-y-0 items-center justify-center gap-1.5 rounded-full bg-charcoal/90 py-2 text-sm font-bold text-ivory opacity-100 backdrop-blur transition-all duration-200 md:inset-x-3 md:bottom-3 md:translate-y-3 md:py-2.5 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          <ShoppingBag className="h-4 w-4" />
-          {firstVar ? 'إضافة سريعة إلى السلة' : 'نفذت الكمية'}
-        </button>
       </div>
 
       <div className="flex flex-1 flex-col p-3 sm:p-4">
@@ -124,6 +115,16 @@ export default function ProductCard({
             </span>
           )}
         </div>
+        <button
+          type="button"
+          onClick={() => firstVar && addToCart(product.id, firstVar.id)}
+          disabled={!firstVar}
+          aria-label={firstVar ? `إضافة ${product.title} إلى السلة` : `${product.title} نفذ من المخزون`}
+          className="mt-3 flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl border border-border bg-secondary/70 px-2 text-xs font-bold text-charcoal transition-colors hover:border-champagne hover:bg-champagne/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
+        >
+          <ShoppingBag className="size-4 shrink-0" aria-hidden="true" />
+          <span className="truncate">{firstVar ? 'إضافة للسلة' : 'نفذت الكمية'}</span>
+        </button>
       </div>
     </motion.div>
   );
