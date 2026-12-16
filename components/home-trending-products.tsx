@@ -12,13 +12,15 @@ const homeViewport = { once: true, amount: 'some' } as const;
 
 export default function HomeTrendingProducts() {
   const [quickView, setQuickView] = useState<Product | null>(null);
-  const trending = products.slice(0, 8);
+  const trending = [...products]
+    .sort((a, b) => b.rating - a.rating || b.reviews_count - a.reviews_count)
+    .slice(0, 4);
 
   return (
     <>
       <section className="bg-secondary/50 py-20">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <div className="mb-12 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="mb-8 flex flex-col items-start justify-between gap-3 sm:mb-12 sm:flex-row sm:items-end sm:gap-4">
             <div>
               <span className="mb-3 inline-block rounded-full border border-champagne/40 bg-champagne/10 px-4 py-1.5 text-xs font-bold text-champagne-dark">
                 الأكثر رواجاً

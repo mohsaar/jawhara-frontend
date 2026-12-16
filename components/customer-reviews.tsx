@@ -10,12 +10,22 @@ import { FadeInUp } from '@/components/motion-primitives';
 
 const reviewsViewport = { once: true, amount: 'some' } as const;
 
-function getReviewHref(productId: number | null, categorySlug: string | null) {
+function getReviewDestination(productId: number | null, categorySlug: string | null) {
   const product = productId === null ? undefined : getProduct(productId);
-  if (product) return `/products/${product.id}`;
+  if (product) {
+    return { href: `/products/${product.id}`, label: 'تفاصيل المنتج', title: product.title };
+  }
 
   const category = categorySlug === null ? undefined : getCategory(categorySlug);
-  return category ? `/shop?category=${encodeURIComponent(category.id)}` : '/shop';
+  if (category) {
+    return {
+      href: `/shop?category=${encodeURIComponent(category.id)}`,
+      label: 'تصفحي التصنيف',
+      title: category.name,
+    };
+  }
+
+  return { href: '/shop', label: 'تصفحي المتجر', title: null };
 }
 
 export default function CustomerReviews() {
@@ -46,7 +56,10 @@ export default function CustomerReviews() {
         </FadeInUp>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-          {featuredReviews.map((review, index) => (
+          {featuredReviews.map((review, index) => {
+            const destination = getReviewDestination(review.productId, review.categorySlug);
+
+            return (
             <FadeInUp
               key={review.id}
               viewport={reviewsViewport}
@@ -56,8 +69,8 @@ export default function CustomerReviews() {
               className="h-full"
             >
               <Link
-                href={getReviewHref(review.productId, review.categorySlug)}
-                className="group flex h-full flex-col rounded-2xl border border-border bg-card p-5 shadow-[0_12px_30px_-26px_rgba(28,25,23,0.38)] transition-shadow hover:shadow-[0_16px_34px_-24px_rgba(28,25,23,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-dark focus-visible:ring-offset-2 sm:p-6"
+                href={destination.href}
+                className="group flex h-full min-h-64 flex-col rounded-2xl border border-border bg-card p-5 shadow-[0_12px_30px_-26px_rgba(28,25,23,0.38)] transition-shadow hover:shadow-[0_16px_34px_-24px_rgba(28,25,23,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-dark focus-visible:ring-offset-2 sm:p-6"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">
@@ -78,20 +91,21 @@ export default function CustomerReviews() {
                   </span>
                 </div>
 
-                <blockquote className="mt-5 flex-1 text-sm leading-relaxed text-charcoal/85">
+                <blockquote className="mt-5 min-h-24 flex-1 line-clamp-4 text-sm leading-relaxed text-charcoal/85">
                   “{review.comment}”
                 </blockquote>
 
                 <span className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4 text-xs font-semibold text-champagne-dark">
-                  <span className="truncate">{review.productTitle}</span>
+                  <span className="truncate">{destination.title ?? review.productTitle}</span>
                   <span className="inline-flex shrink-0 items-center gap-1 transition-transform group-hover:-translate-x-0.5">
-                    تفاصيل المنتج
+                    {destination.label}
                     <ArrowLeft className="size-3.5" aria-hidden="true" />
                   </span>
                 </span>
               </Link>
             </FadeInUp>
-          ))}
+            );
+          })}
         </div>
       </div>
       </section>

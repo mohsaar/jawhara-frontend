@@ -47,34 +47,34 @@ export default function Home() {
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-5 lg:px-8">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-champagne/50 bg-charcoal/60 px-4 py-2 backdrop-blur">
-            <Sparkles className="h-4 w-4 text-champagne" />
-            <span className="text-sm font-medium text-ivory">
+          <div className="mb-5 inline-flex items-center gap-1.5 rounded-full border border-champagne/50 bg-charcoal/70 px-3 py-2 backdrop-blur sm:mb-6 sm:gap-2 sm:px-4">
+            <Sparkles className="h-4 w-4 shrink-0 text-champagne" />
+            <span className="text-xs font-medium leading-relaxed text-ivory sm:text-sm">
               أزياء وطرح ومجوهرات وعناية — اختيارات الجوهرة
             </span>
           </div>
 
           <div className="max-w-2xl">
-            <h1 className="font-cairo text-4xl font-extrabold leading-[1.25] text-ivory sm:text-5xl lg:text-6xl">
+            <h1 className="font-cairo text-3xl font-extrabold leading-[1.2] text-ivory sm:text-5xl sm:leading-[1.25] lg:text-6xl">
               الجمال يبدأ من تفاصيلك
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-ivory sm:text-lg">
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-ivory sm:mt-5 sm:text-lg">
               أزياء وطرح ومنتجات أطفال، ومجوهرات وإكسسوارات، وعناية وعطور —
               اختيارات أنيقة لتفاصيل يومك.
             </p>
 
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row">
               <Link
                 href="/shop"
-                className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-champagne-gradient px-8 py-4 text-base font-bold text-white shadow-warm transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98]"
+                className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-champagne-gradient px-6 py-3 text-sm font-bold text-white shadow-warm transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] sm:px-8 sm:py-4 sm:text-base"
               >
                 تسوّقي التشكيلة
                 <ArrowLeft className="h-5 w-5 transition-transform duration-150 group-hover:-translate-x-1" />
               </Link>
               <Link
                 href="/shop?category=accessories"
-                className="inline-flex items-center justify-center rounded-full border border-ivory/80 bg-charcoal/70 px-8 py-4 text-base font-bold text-ivory shadow-warm backdrop-blur transition-colors duration-150 hover:bg-charcoal/90"
+                className="inline-flex items-center justify-center rounded-full border border-ivory/80 bg-charcoal/70 px-6 py-3 text-sm font-bold text-ivory shadow-warm backdrop-blur transition-colors duration-150 hover:bg-charcoal/90 sm:px-8 sm:py-4 sm:text-base"
               >
                 الإكسسوارات والمجوهرات
               </Link>
