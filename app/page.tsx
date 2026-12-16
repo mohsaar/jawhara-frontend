@@ -1,8 +1,4 @@
-'use client';
-
-import { useState } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import {
   ArrowLeft,
   Gift,
@@ -12,13 +8,15 @@ import {
   Star,
   Truck,
 } from 'lucide-react';
-import { categories, formatNumber, products, type Product } from '@/lib/mock-data';
-import ProductCard from '@/components/product-card';
-import QuickViewModal from '@/components/quick-view-modal';
+import { categories, formatNumber } from '@/lib/mock-data';
+import HomeTrendingProducts from '@/components/home-trending-products';
+import NewsletterSignupForm from '@/components/newsletter-signup-form';
 import { FadeInUp, StaggerContainer, StaggerItem } from '@/components/motion-primitives';
 
 const heroImage =
   'https://images.pexels.com/photos/25355739/pexels-photo-25355739.jpeg?auto=compress&cs=tinysrgb&w=1920';
+
+const homeViewport = { once: true, amount: 'some' } as const;
 
 const trustItems = [
   { icon: Truck, title: 'شحن سريع', text: 'لكل المحافظات خلال أيام' },
@@ -28,9 +26,6 @@ const trustItems = [
 ];
 
 export default function Home() {
-  const [quickView, setQuickView] = useState<Product | null>(null);
-  const trending = products.slice(0, 8);
-
   return (
     <>
       {/* ===== Hero ===== */}
@@ -40,91 +35,56 @@ export default function Home() {
           <img
             src={heroImage}
             alt="تشكيلة الجوهرة الراقية"
+            fetchPriority="high"
+            decoding="async"
             className="h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-l from-charcoal/90 via-charcoal/65 to-charcoal/35" />
-          <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/25 to-charcoal/45" />
+          <div className="absolute inset-0 bg-gradient-to-l from-charcoal/95 via-charcoal/80 to-charcoal/45" />
+          <div className="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-charcoal/20 to-transparent" />
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-5 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-champagne/40 bg-white/10 px-4 py-2 backdrop-blur"
-          >
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-champagne/50 bg-charcoal/60 px-4 py-2 backdrop-blur">
             <Sparkles className="h-4 w-4 text-champagne" />
             <span className="text-sm font-medium text-ivory">
               أزياء وطرح ومجوهرات وعناية — اختيارات الجوهرة
             </span>
-          </motion.div>
+          </div>
 
           <div className="max-w-2xl">
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.25 }}
-              className="font-cairo text-4xl font-extrabold leading-[1.25] text-ivory sm:text-5xl lg:text-6xl"
-            >
-              الجمال يبدأ من
-              <span className="text-gradient-champagne"> تفاصيلك</span>
-            </motion.h1>
+            <h1 className="font-cairo text-4xl font-extrabold leading-[1.25] text-ivory sm:text-5xl lg:text-6xl">
+              الجمال يبدأ من تفاصيلك
+            </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="mt-5 max-w-xl text-base leading-relaxed text-ivory/90 sm:text-lg"
-            >
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-ivory sm:text-lg">
               أزياء وطرح ومنتجات أطفال، ومجوهرات وإكسسوارات، وعناية وعطور —
               اختيارات أنيقة لتفاصيل يومك.
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.55 }}
-              className="mt-9 flex flex-col gap-3 sm:flex-row"
-            >
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/shop"
-                className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-champagne-gradient px-8 py-4 text-base font-bold text-white shadow-warm transition-transform duration-150 hover:scale-[1.03] active:scale-[0.98]"
+                className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-champagne-gradient px-8 py-4 text-base font-bold text-white shadow-warm transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98]"
               >
                 تسوّقي التشكيلة
                 <ArrowLeft className="h-5 w-5 transition-transform duration-150 group-hover:-translate-x-1" />
               </Link>
               <Link
                 href="/shop?category=accessories"
-                className="inline-flex items-center justify-center rounded-full border border-ivory/40 bg-white/10 px-8 py-4 text-base font-bold text-ivory backdrop-blur transition-colors duration-150 hover:border-champagne hover:text-champagne"
+                className="inline-flex items-center justify-center rounded-full border border-ivory/80 bg-charcoal/70 px-8 py-4 text-base font-bold text-ivory shadow-warm backdrop-blur transition-colors duration-150 hover:bg-charcoal/90"
               >
                 الإكسسوارات والمجوهرات
               </Link>
-            </motion.div>
+            </div>
           </div>
         </div>
-
-        {/* Scroll hint */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2 }}
-          className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2"
-        >
-          <div className="flex h-10 w-6 items-start justify-center rounded-full border border-ivory/40 p-1.5">
-            <motion.span
-              animate={{ y: [0, 12, 0] }}
-              transition={{ repeat: Infinity, duration: 1.8, ease: 'easeInOut' }}
-              className="h-2 w-1 rounded-full bg-champagne"
-            />
-          </div>
-        </motion.div>
       </section>
 
       {/* ===== Trust bar ===== */}
       <section className="border-b border-border bg-card">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-5 py-8 sm:grid-cols-4 lg:px-8">
           {trustItems.map((item, i) => (
-            <FadeInUp key={item.title} delay={i * 0.08} className="flex items-center gap-3">
+            <FadeInUp viewport={homeViewport} key={item.title} delay={i * 0.08} className="flex items-center gap-3">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-champagne/10">
                 <item.icon className="h-5 w-5 text-champagne-dark" />
               </span>
@@ -143,7 +103,7 @@ export default function Home() {
 
       {/* ===== Categories ===== */}
       <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8">
-        <FadeInUp className="mb-12 text-center">
+        <FadeInUp viewport={homeViewport} className="mb-12 text-center">
           <span className="mb-3 inline-block rounded-full border border-champagne/40 bg-champagne/10 px-4 py-1.5 text-xs font-bold text-champagne-dark">
             تصنيفاتنا
           </span>
@@ -160,9 +120,9 @@ export default function Home() {
           ))}
         </nav>
 
-        <StaggerContainer className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-4">
+        <StaggerContainer viewport={homeViewport} stagger={0.025} className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-4">
           {categories.map((cat) => (
-            <StaggerItem key={cat.id} className="w-[72%] shrink-0 snap-start sm:w-[48%] md:w-auto">
+            <StaggerItem key={cat.id} distance={8} duration={0.16} className="w-[72%] shrink-0 snap-start sm:w-[48%] md:w-auto">
               <Link
                 href={`/shop?category=${cat.id}`}
                 className="group relative block overflow-hidden rounded-3xl"
@@ -172,6 +132,8 @@ export default function Home() {
                   <img
                     src={cat.image}
                     alt={cat.name}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
                   />
                 </div>
@@ -192,41 +154,12 @@ export default function Home() {
         </StaggerContainer>
       </section>
 
-      {/* ===== Trending products ===== */}
-      <section className="bg-secondary/50 py-20">
-        <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <FadeInUp className="mb-12 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <span className="mb-3 inline-block rounded-full border border-champagne/40 bg-champagne/10 px-4 py-1.5 text-xs font-bold text-champagne-dark">
-                الأكثر رواجاً
-              </span>
-              <h2 className="font-cairo text-3xl font-extrabold text-charcoal sm:text-4xl">
-                قطع مختارة بعناية
-              </h2>
-            </div>
-            <Link
-              href="/shop"
-              className="group inline-flex items-center gap-2 rounded-full border border-charcoal/15 px-5 py-2.5 text-sm font-bold text-charcoal transition-colors hover:border-champagne hover:text-champagne-dark"
-            >
-              عرض الكل
-              <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
-            </Link>
-          </FadeInUp>
-
-          <StaggerContainer className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:gap-5 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-4">
-            {trending.map((product) => (
-              <StaggerItem key={product.id} className="w-[72%] shrink-0 snap-start sm:w-[46%] md:w-auto">
-                <ProductCard product={product} onQuickView={setQuickView} />
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </div>
-      </section>
+      <HomeTrendingProducts />
 
       {/* ===== Editorial banner ===== */}
       <section className="relative overflow-hidden bg-charcoal py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 lg:grid-cols-2 lg:px-8">
-          <FadeInUp>
+          <FadeInUp viewport={homeViewport}>
             <span className="mb-4 inline-block rounded-full border border-champagne/40 bg-champagne/10 px-4 py-1.5 text-xs font-bold text-champagne">
               قصة الجوهرة
             </span>
@@ -258,7 +191,7 @@ export default function Home() {
             </div>
           </FadeInUp>
 
-          <FadeInUp delay={0.15} className="relative hidden lg:block">
+          <FadeInUp viewport={homeViewport} delay={0.15} className="relative hidden lg:block">
             <div className="overflow-hidden rounded-[2rem]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -274,7 +207,7 @@ export default function Home() {
 
       {/* ===== Newsletter ===== */}
       <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8">
-        <FadeInUp>
+        <FadeInUp viewport={homeViewport}>
           <div className="relative overflow-hidden rounded-[2rem] border border-champagne/25 bg-gradient-to-l from-champagne/15 via-card to-card p-10 text-center sm:p-14">
             <Sparkles className="mx-auto mb-4 h-8 w-8 text-champagne-dark" />
             <h2 className="font-cairo text-2xl font-extrabold text-charcoal sm:text-3xl">
@@ -284,28 +217,11 @@ export default function Home() {
               كوني أول من يعرف عن التشكيلات الجديدة والعروض الحصرية — مع خصم
               ١٠٪ على أول طلب باستخدام كود <strong>JAWHARA10</strong>
             </p>
-            <form
-              onSubmit={(e) => e.preventDefault()}
-              className="mx-auto mt-7 flex max-w-md flex-col gap-3 sm:flex-row"
-            >
-              <input
-                type="email"
-                required
-                placeholder="بريدك الإلكتروني"
-                className="h-12 flex-1 rounded-full border border-border bg-ivory px-5 text-sm outline-none transition-colors focus:border-champagne"
-              />
-              <button
-                type="submit"
-                className="h-12 rounded-full bg-charcoal px-8 text-sm font-bold text-ivory transition-transform hover:scale-[1.03] active:scale-[0.98]"
-              >
-                اشتراك
-              </button>
-            </form>
+            <NewsletterSignupForm />
           </div>
         </FadeInUp>
       </section>
 
-      <QuickViewModal product={quickView} onClose={() => setQuickView(null)} />
     </>
   );
 }

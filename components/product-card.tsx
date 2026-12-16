@@ -9,9 +9,13 @@ import { discountPercent, formatPrice, type Product } from '@/lib/mock-data';
 export default function ProductCard({
   product,
   onQuickView,
+  animateHover = true,
+  imageLoading = 'eager',
 }: {
   product: Product;
   onQuickView?: (product: Product) => void;
+  animateHover?: boolean;
+  imageLoading?: 'eager' | 'lazy';
 }) {
   const { toggleWishlist, isWishlisted, addToCart } = useStore();
   const fav = isWishlisted(product.id);
@@ -20,8 +24,8 @@ export default function ProductCard({
 
   return (
     <motion.div
-      whileHover={{ y: -6 }}
-      transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+      whileHover={animateHover ? { y: -4 } : undefined}
+      transition={animateHover ? { type: 'spring', stiffness: 260, damping: 24 } : undefined}
       className="group relative flex flex-col overflow-hidden rounded-3xl border border-border bg-card"
     >
       <div className="relative aspect-[3/4] overflow-hidden bg-secondary">
@@ -30,6 +34,8 @@ export default function ProductCard({
           <img
             src={product.images[0]}
             alt={product.title}
+            loading={imageLoading}
+            decoding={imageLoading === 'lazy' ? 'async' : undefined}
             className="h-full w-full object-cover transition-transform duration-200 ease-out group-hover:scale-105"
           />
           {product.images[1] && (
@@ -38,6 +44,8 @@ export default function ProductCard({
               src={product.images[1]}
               alt=""
               aria-hidden
+              loading={imageLoading}
+              decoding={imageLoading === 'lazy' ? 'async' : undefined}
               className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-200 group-hover:opacity-100"
             />
           )}
