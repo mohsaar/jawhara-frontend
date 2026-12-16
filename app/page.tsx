@@ -8,7 +8,8 @@ import {
   Star,
   Truck,
 } from 'lucide-react';
-import { categories, formatNumber } from '@/lib/mock-data';
+import { categories } from '@/lib/mock-data';
+import CustomerReviews from '@/components/customer-reviews';
 import HomeTrendingProducts from '@/components/home-trending-products';
 import NewsletterSignupForm from '@/components/newsletter-signup-form';
 import { FadeInUp, StaggerContainer, StaggerItem } from '@/components/motion-primitives';
@@ -174,16 +175,14 @@ export default function Home() {
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-8">
               {[
-                { value: formatNumber(25), label: 'عاماً من الخبرة' },
-                { value: `+${formatNumber(12000)}`, label: 'عميلة سعيدة' },
-                { value: formatNumber(4.9), label: 'متوسط التقييم' },
+                { value: '7', label: 'سنوات من الخبرة' },
+                { value: '850+', label: 'عميلة سعيدة' },
+                { value: '4.7', label: 'متوسط التقييم', rating: true },
               ].map((stat) => (
                 <div key={stat.label}>
-                  <p className="font-cairo text-2xl font-extrabold text-champagne">
-                    {stat.value}
-                    {stat.label === 'متوسط التقييم' && (
-                      <Star className="mr-1 inline h-4 w-4 fill-champagne" />
-                    )}
+                  <p className="inline-flex items-center gap-1 font-cairo text-2xl font-extrabold text-champagne" dir="ltr">
+                    <bdi>{stat.value}</bdi>
+                    {stat.rating && <Star className="size-4 fill-current" aria-hidden="true" />}
                   </p>
                   <p className="mt-1 text-xs text-ivory/60">{stat.label}</p>
                 </div>
@@ -204,6 +203,8 @@ export default function Home() {
           </FadeInUp>
         </div>
       </section>
+
+      <CustomerReviews />
 
       {/* ===== Newsletter ===== */}
       <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8">

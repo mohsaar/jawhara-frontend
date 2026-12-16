@@ -45,6 +45,15 @@ export type Review = {
   date: string;
 };
 
+export type CustomerReview = {
+  id: number;
+  reviewer: string;
+  city: string;
+  rating: number;
+  item: string;
+  quote: string;
+};
+
 export type CartItem = {
   id: string; // `${product_id}-${variation_id}`
   product_id: number;
@@ -420,6 +429,34 @@ export const products: Product[] = [
       { id: 1201, size: 'مقاس واحد', color_name: 'كريمي', color_hex: '#F3EDE2', stock_quantity: 4 },
       { id: 1202, size: 'مقاس واحد', color_name: 'بني كراميل', color_hex: '#A9744F', stock_quantity: 3 },
     ],
+  },
+];
+
+// Replace with real customer reviews before publishing these testimonials.
+export const CUSTOMER_REVIEWS: CustomerReview[] = [
+  {
+    id: 1,
+    reviewer: 'سارة م. (مثال)',
+    city: 'المنصورة',
+    rating: 5,
+    item: 'طرحة حرير سادة',
+    quote: 'الخامة ناعمة جداً واللون أجمل على الطبيعة، ووصل الطلب بتغليف مرتب.',
+  },
+  {
+    id: 2,
+    reviewer: 'نور أ. (مثال)',
+    city: 'القاهرة',
+    rating: 4.7,
+    item: 'طقم أساور ذهبية',
+    quote: 'التفاصيل أنيقة وخفيفة في اللبس، والتوصيل كان سريعاً والتجربة لطيفة.',
+  },
+  {
+    id: 3,
+    reviewer: 'منى س. (مثال)',
+    city: 'الإسكندرية',
+    rating: 5,
+    item: 'عطر زهري فاخر',
+    quote: 'رائحة هادئة وثابتة وتغليف جميل، سأطلبه مرة أخرى بإذن الله.',
   },
 ];
 
