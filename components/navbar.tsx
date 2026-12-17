@@ -108,7 +108,7 @@ function NavbarContent() {
             <Link href="/account" aria-label="حسابي" className={`rounded-full p-2.5 transition-colors ${utilityClass}`}><User className="size-5" /></Link>
           </div>
 
-          <div dir="ltr" className="flex shrink-0 items-center gap-2.5 md:hidden">
+          <div className="flex shrink-0 items-center gap-2.5 md:hidden">
             <button onClick={() => setSearchOpen(true)} aria-label="بحث" className={`relative flex h-10 w-10 items-center justify-center rounded-full ${utilityClass}`}><Search className="size-5" /></button>
             <Link href="/account" aria-label="حسابي" className={`flex h-10 w-10 items-center justify-center rounded-full ${utilityClass}`}><User className="size-5" /></Link>
             <button onClick={openCart} aria-label="سلة التسوق" className={`relative flex h-10 w-10 items-center justify-center rounded-full ${utilityClass}`}><ShoppingBag className="size-5" />{cartCount > 0 && <span className="absolute -left-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#9A6B42] px-1 text-[10px] font-bold text-white">{cartCount}</span>}</button>
