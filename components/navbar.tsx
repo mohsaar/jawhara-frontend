@@ -4,7 +4,7 @@ import { Suspense, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Heart, Search, ShoppingBag, User, Home, Store, Tags, X, ArrowLeft } from 'lucide-react';
+import { Heart, Search, ShoppingBag, User, Home, Store, Tags, ClipboardList, X, ArrowLeft } from 'lucide-react';
 import { Command } from 'cmdk';
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from '@/components/ui/drawer';
 import { useStore } from '@/context/store-context';
@@ -122,7 +122,8 @@ function NavbarContent() {
             { label: 'الرئيسية', href: '/', icon: Home },
             { label: 'المتجر', href: '/shop', icon: Store },
             { label: 'التصنيفات', href: '/shop?category=accessories', icon: Tags },
-            { label: 'حسابي', href: '/account', icon: User },
+            { label: 'المفضلة', href: '/wishlist', icon: Heart },
+            { label: 'طلباتي', href: '/orders', icon: ClipboardList },
           ].map((item) => {
             const active = isActive(item.href);
             const className = `relative flex min-h-12 w-full flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-medium transition-colors ${active ? 'font-bold text-[#9A6B42]' : 'text-[#57534E]'}`;
