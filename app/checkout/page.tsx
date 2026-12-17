@@ -11,6 +11,8 @@ import {
   Package,
   Tag,
   Truck,
+  UserRound,
+  UserPlus,
   X,
   Zap,
 } from 'lucide-react';
@@ -56,6 +58,8 @@ export default function CheckoutPage() {
   const [code, setCode] = useState('');
   const [promoError, setPromoError] = useState(false);
   const [confirmedOrder, setConfirmedOrder] = useState<Order | null>(null);
+  const [guestCheckout, setGuestCheckout] = useState(false);
+  const [saveDetails, setSaveDetails] = useState(false);
 
   const {
     register,
@@ -172,11 +176,67 @@ export default function CheckoutPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-5 pb-24 pt-28 lg:px-8">
-      <h1 className="mb-10 font-cairo text-3xl font-extrabold text-charcoal">
+      <h1 className="mb-6 font-cairo text-3xl font-extrabold text-charcoal">
         إتمام الشراء
       </h1>
 
-      <form
+      <section className="mb-8 rounded-3xl border border-champagne/30 bg-card p-6 sm:p-8" aria-labelledby="account-first-title">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-4">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-champagne/10 text-champagne-dark">
+              <UserRound className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <h2 id="account-first-title" className="font-cairo text-lg font-bold text-charcoal">
+                تسوّقي براحة أكبر مع حسابك
+              </h2>
+              <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted-foreground">
+                تابعي طلباتك واحفظي بيانات التوصيل لطلباتك القادمة.
+              </p>
+            </div>
+          </div>
+          <div className="flex shrink-0 flex-col gap-2 sm:min-w-48">
+            <Link
+              href="/login"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-charcoal px-5 text-sm font-bold text-ivory transition-transform hover:scale-[1.02]"
+            >
+              <UserRound className="h-4 w-4" aria-hidden="true" />
+              تسجيل الدخول
+            </Link>
+            <Link
+              href="/register"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-charcoal/15 px-5 text-sm font-bold text-charcoal transition-colors hover:bg-secondary"
+            >
+              <UserPlus className="h-4 w-4" aria-hidden="true" />
+              إنشاء حساب
+            </Link>
+          </div>
+        </div>
+        <div className="mt-6 border-t border-border pt-5">
+          {!guestCheckout ? (
+            <button
+              type="button"
+              onClick={() => setGuestCheckout(true)}
+              className="min-h-11 rounded-full border border-champagne/50 px-6 text-sm font-bold text-champagne-dark transition-colors hover:bg-champagne/5"
+            >
+              إتمام الطلب كزائر
+            </button>
+          ) : (
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="text-sm font-bold text-charcoal">المتابعة كزائرة</p>
+              <button
+                type="button"
+                onClick={() => setGuestCheckout(false)}
+                className="text-xs font-bold text-champagne-dark hover:underline"
+              >
+                اختيار طريقة أخرى
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {guestCheckout && <form
         onSubmit={handleSubmit(onSubmit)}
         className="grid gap-10 lg:grid-cols-[1fr_380px]"
       >
@@ -190,6 +250,20 @@ export default function CheckoutPage() {
                 </span>
                 بيانات الشحن
               </h2>
+              <label className="mb-6 flex cursor-pointer items-start gap-3 rounded-2xl bg-secondary/60 p-4 text-sm leading-relaxed text-charcoal">
+                <input
+                  type="checkbox"
+                  checked={saveDetails}
+                  onChange={(event) => setSaveDetails(event.target.checked)}
+                  className="mt-1 h-4 w-4 shrink-0 accent-champagne"
+                />
+                <span>
+                  أرغب في حفظ بياناتي وإنشاء حساب لمتابعة الطلبات بسهولة
+                  <span className="mt-1 block text-xs text-muted-foreground">
+                    اختياري — يمكنك إتمام الطلب كزائرة دون حفظ البيانات.
+                  </span>
+                </span>
+              </label>
               <div className="grid gap-5 sm:grid-cols-2">
                 <div className="sm:col-span-2">
                   <label className="mb-1.5 block text-xs font-bold text-charcoal">
@@ -496,7 +570,7 @@ export default function CheckoutPage() {
             </p>
           </div>
         </aside>
-      </form>
+      </form>}
     </div>
   );
 }

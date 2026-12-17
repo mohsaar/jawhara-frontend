@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { Heart, Eye, ShoppingBag } from 'lucide-react';
 import Link from 'next/link';
 import { useStore } from '@/context/store-context';
@@ -9,9 +8,13 @@ import { discountPercent, formatPrice, type Product } from '@/lib/mock-data';
 export default function ProductCard({
   product,
   onQuickView,
+  animateHover = true,
+  imageLoading = 'eager',
 }: {
   product: Product;
   onQuickView?: (product: Product) => void;
+  animateHover?: boolean;
+  imageLoading?: 'eager' | 'lazy';
 }) {
   const { toggleWishlist, isWishlisted, addToCart } = useStore();
   const fav = isWishlisted(product.id);
@@ -19,18 +22,18 @@ export default function ProductCard({
   const firstVar = product.variations.find((v) => v.stock_quantity > 0);
 
   return (
-    <motion.div
-      whileHover={{ y: -6 }}
-      transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-      className="group relative flex flex-col overflow-hidden rounded-3xl border border-border bg-card"
+    <div
+      className={`group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card transition-all duration-200 ${animateHover ? 'hover:-translate-y-1 hover:shadow-md' : ''}`}
     >
-      <div className="relative aspect-[3/4] overflow-hidden bg-secondary">
+      <div className="relative aspect-[4/5] overflow-hidden bg-secondary">
         <Link href={`/products/${product.id}`} aria-label={product.title}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={product.images[0]}
             alt={product.title}
-            className="h-full w-full object-cover transition-transform duration-200 ease-out group-hover:scale-105"
+            loading={imageLoading}
+            decoding={imageLoading === 'lazy' ? 'async' : undefined}
+            className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
           />
           {product.images[1] && (
             /* eslint-disable-next-line @next/next/no-img-element */
@@ -38,27 +41,15 @@ export default function ProductCard({
               src={product.images[1]}
               alt=""
               aria-hidden
+              loading={imageLoading}
+              decoding={imageLoading === 'lazy' ? 'async' : undefined}
               className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-200 group-hover:opacity-100"
             />
           )}
         </Link>
 
-        {/* Badges */}
-        <div className="absolute right-3 top-3 flex flex-col gap-1.5">
-          {off && (
-            <span className="rounded-full bg-destructive px-2.5 py-1 text-[11px] font-bold text-white shadow">
-              خصم {off}٪
-            </span>
-          )}
-          {product.is_new && (
-            <span className="rounded-full bg-charcoal px-2.5 py-1 text-[11px] font-bold text-ivory shadow">
-              جديد
-            </span>
-          )}
-        </div>
-
         {/* Actions */}
-        <div className="absolute left-3 top-3 flex flex-col gap-2 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+        <div className="absolute left-2 top-2 flex flex-col gap-1.5 opacity-100 transition-opacity duration-200 md:left-3 md:top-3 md:gap-2 md:opacity-0 md:group-hover:opacity-100">
           <button
             onClick={() => toggleWishlist(product.id)}
             aria-label="أضيفي إلى المفضلة"
@@ -81,42 +72,55 @@ export default function ProductCard({
           )}
         </div>
 
-        {/* Quick add */}
-        <button
-          onClick={() => firstVar && addToCart(product.id, firstVar.id)}
-          disabled={!firstVar}
-          className="absolute inset-x-3 bottom-3 flex translate-y-3 items-center justify-center gap-2 rounded-full bg-charcoal/90 py-2.5 text-xs font-bold text-ivory opacity-0 backdrop-blur transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          <ShoppingBag className="h-4 w-4" />
-          {firstVar ? 'إضافة سريعة إلى السلة' : 'نفذت الكمية'}
-        </button>
       </div>
 
-      <div className="flex flex-1 flex-col p-4">
+      <div className="flex flex-1 flex-col p-3 sm:p-4">
+        <div className="mb-2 flex min-h-6 flex-wrap items-center gap-1.5">
+          {off && (
+            <span className="rounded-full border border-champagne/20 bg-champagne/10 px-2 py-0.5 text-[11px] font-bold text-champagne-dark">
+              خصم {off}٪
+            </span>
+          )}
+          {product.is_new && (
+            <span className="rounded-full bg-charcoal px-2 py-0.5 text-[11px] font-bold text-ivory">
+              جديد
+            </span>
+          )}
+        </div>
         <Link
           href={`/products/${product.id}`}
-          className="font-cairo text-sm font-bold leading-snug text-charcoal transition-colors hover:text-champagne-dark sm:text-base"
+          className="line-clamp-2 min-h-[2.75rem] font-cairo text-sm font-bold leading-snug text-charcoal transition-colors hover:text-champagne-dark sm:text-base"
         >
           {product.title}
         </Link>
-        <div className="mt-1.5 flex items-center gap-1 text-xs text-muted-foreground">
+        <div className="mt-1.5 flex items-center gap-1 text-sm text-muted-foreground">
           <span className="text-champagne-dark">★</span>
           <span className="font-bold text-charcoal">
             {product.rating.toLocaleString('ar-EG')}
           </span>
           <span>({product.reviews_count.toLocaleString('ar-EG')})</span>
         </div>
-        <div className="mt-2 flex items-baseline gap-2">
-          <span className="font-tajawal text-base font-bold text-champagne-dark">
+        <div className="mt-2 flex min-h-[3.25rem] flex-col items-start justify-start gap-0.5 sm:flex-row sm:items-baseline sm:gap-2">
+          <span className="font-tajawal text-sm font-bold text-champagne-dark sm:text-base">
             {formatPrice(product.price)}
           </span>
           {product.old_price && (
-            <span className="text-xs text-muted-foreground line-through">
+            <span className="text-xs text-muted-foreground line-through sm:text-sm">
               {formatPrice(product.old_price)}
             </span>
           )}
         </div>
+        <button
+          type="button"
+          onClick={() => firstVar && addToCart(product.id, firstVar.id)}
+          disabled={!firstVar}
+          aria-label={firstVar ? `إضافة ${product.title} إلى السلة` : `${product.title} نفذ من المخزون`}
+          className="mt-auto flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl border border-border bg-secondary/70 px-2 text-xs font-bold text-charcoal transition-colors hover:border-champagne hover:bg-champagne/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
+        >
+          <ShoppingBag className="size-4 shrink-0" aria-hidden="true" />
+          <span className="truncate">{firstVar ? 'إضافة للسلة' : 'نفذت الكمية'}</span>
+        </button>
       </div>
-    </motion.div>
+    </div>
   );
 }

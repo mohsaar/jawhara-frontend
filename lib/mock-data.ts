@@ -45,6 +45,18 @@ export type Review = {
   date: string;
 };
 
+export type CustomerReview = {
+  id: number;
+  productId: number | null;
+  productTitle: string;
+  reviewerName: string;
+  rating: number;
+  comment: string;
+  createdAt: string | null;
+  isApproved: boolean;
+  categorySlug: string | null;
+};
+
 export type CartItem = {
   id: string; // `${product_id}-${variation_id}`
   product_id: number;
@@ -117,6 +129,10 @@ export function formatNumber(n: number): string {
   return new Intl.NumberFormat('ar-EG').format(n);
 }
 
+export function getExperienceYears(startYear = 2018): number {
+  return Math.max(1, new Date().getFullYear() - startYear);
+}
+
 export function discountPercent(price: number, oldPrice?: number): number | null {
   if (!oldPrice || oldPrice <= price) return null;
   return Math.round(((oldPrice - price) / oldPrice) * 100);
@@ -132,22 +148,22 @@ export const categories: Category[] = [
   },
   {
     id: 'scarves',
-    name: 'طرح وشالات',
-    tagline: 'أقمشة حريرية ناعمة بلمسات راقية',
+    name: 'أزياء وطرح',
+    tagline: 'أقمشة حريرية وقطع أنيقة لكل يوم',
     image:
       'https://images.pexels.com/photos/33595151/pexels-photo-33595151.jpeg?auto=compress&cs=tinysrgb&w=800',
   },
   {
     id: 'care',
     name: 'عناية وعطور',
-    tagline: 'عطور ومخمريات وشموع بعبق فاخر',
+    tagline: 'عطور ومخمريات ومنتجات عناية مختارة',
     image:
       'https://images.pexels.com/photos/20591019/pexels-photo-20591019.jpeg?auto=compress&cs=tinysrgb&w=800',
   },
   {
-    id: 'home',
-    name: 'سليبر ومنتجات منزلية',
-    tagline: 'لمسات دافئة لمنزلك وراحتك',
+    id: 'children',
+    name: 'منتجات أطفال',
+    tagline: 'قطع مريحة وناعمة للصغار',
     image:
       'https://images.pexels.com/photos/6632921/pexels-photo-6632921.jpeg?auto=compress&cs=tinysrgb&w=800',
   },
@@ -175,7 +191,7 @@ export const products: Product[] = [
       origin: 'تصميم حصري من الجوهرة',
     },
     variations: [
-      { id: 101, size: 'مقاس واحد', color_name: 'ذهبي', color_hex: '#D4AF6A', stock_quantity: 10 },
+      { id: 101, size: 'مقاس واحد', color_name: 'ذهبي', color_hex: '#9A6B42', stock_quantity: 10 },
       { id: 102, size: 'مقاس واحد', color_name: 'فضي', color_hex: '#C0C0C8', stock_quantity: 6 },
       { id: 103, size: 'مقاس واحد', color_name: 'روز', color_hex: '#D8A48F', stock_quantity: 4 },
     ],
@@ -200,7 +216,7 @@ export const products: Product[] = [
     variations: [
       { id: 201, size: '٥٤', color_name: 'فضي', color_hex: '#C0C0C8', stock_quantity: 5 },
       { id: 202, size: '٥٦', color_name: 'فضي', color_hex: '#C0C0C8', stock_quantity: 8 },
-      { id: 203, size: '٥٨', color_name: 'ذهبي', color_hex: '#D4AF6A', stock_quantity: 3 },
+      { id: 203, size: '٥٨', color_name: 'ذهبي', color_hex: '#9A6B42', stock_quantity: 3 },
     ],
   },
   {
@@ -220,7 +236,7 @@ export const products: Product[] = [
       origin: 'تصميم حصري من الجوهرة',
     },
     variations: [
-      { id: 301, size: 'مقاس واحد', color_name: 'ذهبي', color_hex: '#D4AF6A', stock_quantity: 7 },
+      { id: 301, size: 'مقاس واحد', color_name: 'ذهبي', color_hex: '#9A6B42', stock_quantity: 7 },
       { id: 302, size: 'مقاس واحد', color_name: 'عاجي', color_hex: '#F0EAD8', stock_quantity: 0 },
     ],
   },
@@ -330,8 +346,8 @@ export const products: Product[] = [
       origin: 'تركيبة حصرية من الجوهرة',
     },
     variations: [
-      { id: 801, size: '١٠٠ مل', color_name: 'عنبري', color_hex: '#C9974B', stock_quantity: 9 },
-      { id: 802, size: '٥٠ مل', color_name: 'عنبري', color_hex: '#C9974B', stock_quantity: 12 },
+      { id: 801, size: '١٠٠ مل', color_name: 'بني دافئ', color_hex: '#9A6B42', stock_quantity: 9 },
+      { id: 802, size: '٥٠ مل', color_name: 'بني دافئ', color_hex: '#9A6B42', stock_quantity: 12 },
     ],
   },
   {
@@ -357,32 +373,32 @@ export const products: Product[] = [
   },
   {
     id: 10,
-    title: 'شمعة معطرة فاخرة',
+    title: 'عطر زهري فاخر',
     description:
-      'شمعة صويا طبيعية برائحة دافئة من الفانيليا والتوابل، تصنع أجواءً هادئة في ركنك المفضل.',
+      'عطر بنفحات زهرية ناعمة ولمسة مسك دافئة، بتركيبة أنيقة ترافقك من الصباح حتى المساء.',
     category_id: 'care',
-    images: [img('37023121'), img('3944496')],
-    price: 350,
+    images: [img('20591019'), img('20591026')],
+    price: 950,
     is_new: true,
     rating: 4.8,
     reviews_count: 11,
     specs: {
-      fabric: 'شمع صويا طبيعي — مدة احتراق حتى ٤٥ ساعة',
-      care: 'تُقص فتيلة الشمعة قبل كل إضاءة',
+      fabric: 'تركيبة عطرية مركزة بنفحات زهرية ومسك',
+      care: 'يُرش من مسافة مناسبة ويُحفظ بعيداً عن الشمس',
       shipping: 'شحن خلال ٣ - ٥ أيام عمل',
-      origin: 'صناعة يدوية حصرية للجوهرة',
+      origin: 'تركيبة حصرية من الجوهرة',
     },
     variations: [
-      { id: 1001, size: 'مقاس واحد', color_name: 'عنبري', color_hex: '#C9974B', stock_quantity: 10 },
-      { id: 1002, size: 'مقاس واحد', color_name: 'أبيض ثلجي', color_hex: '#F5F2EC', stock_quantity: 8 },
+      { id: 1001, size: '٥٠ مل', color_name: 'زجاجة شفافة', color_hex: '#D8D5D0', stock_quantity: 10 },
+      { id: 1002, size: '١٠٠ مل', color_name: 'زجاجة شفافة', color_hex: '#D8D5D0', stock_quantity: 8 },
     ],
   },
   {
-    id: 11,
-    title: 'سليبر مخمل ناعم',
-    description:
-      'سليبر من المخمل الناعم بنعل مريح، رفيقك المثالي لأيام الراحة الدافئة في المنزل.',
-    category_id: 'home',
+  id: 11,
+  title: 'سليبر أطفال مخملي ناعم',
+  description:
+  'سليبر أطفال بخامة مخملية ناعمة ونعل مريح، مناسب للحركة والراحة داخل المنزل.',
+  category_id: 'children',
     images: [img('6632921'), img('6862854')],
     price: 290,
     old_price: 380,
@@ -401,11 +417,11 @@ export const products: Product[] = [
     ],
   },
   {
-    id: 12,
-    title: 'طقم راحة منزلي',
-    description:
-      'طقم منزلي يجمع البطانية الناعمة والسليبر المريح، هدية مثالية أو معالج لنفسك في الأمسيات الهادئة.',
-    category_id: 'home',
+  id: 12,
+  title: 'طقم شتوي ناعم للأطفال',
+  description:
+  'طقم مريح للأطفال بخامات ناعمة وتفاصيل دافئة، مناسب لأيام الشتاء والراحة في المنزل.',
+  category_id: 'children',
     images: [img('10625159'), img('40449262')],
     price: 640,
     rating: 4.7,
@@ -420,6 +436,65 @@ export const products: Product[] = [
       { id: 1201, size: 'مقاس واحد', color_name: 'كريمي', color_hex: '#F3EDE2', stock_quantity: 4 },
       { id: 1202, size: 'مقاس واحد', color_name: 'بني كراميل', color_hex: '#A9744F', stock_quantity: 3 },
     ],
+  },
+];
+
+// Supplied customer quotes; the 5-star ratings are provisional because original scores were not provided.
+export const CUSTOMER_REVIEWS: CustomerReview[] = [
+  {
+    id: 1,
+    productId: null,
+    productTitle: 'شنطة',
+    reviewerName: 'ندا ع.',
+    rating: 5,
+    comment: 'شنطة خامتها جميلة أوي وسعرها بره أغلى من عندك على فكرة.',
+    createdAt: null,
+    isApproved: true,
+    categorySlug: 'accessories',
+  },
+  {
+    id: 2,
+    productId: null,
+    productTitle: 'شنط وشرابات',
+    reviewerName: 'عميلة متجر',
+    rating: 5,
+    comment: 'ما شاء الله الشنطة تحفة والشرابات تحفة بجد.',
+    createdAt: null,
+    isApproved: true,
+    categorySlug: 'accessories',
+  },
+  {
+    id: 3,
+    productId: null,
+    productTitle: 'تجربة الشراء والتعامل',
+    reviewerName: 'شروق ف.',
+    rating: 5,
+    comment: 'من يوم لما اتعاملت معاكي ملقتش عندك أي حاجة مش كويسة، اللهم بارك على كل حاجة وكفاية أسلوبك ومعاملتك.',
+    createdAt: null,
+    isApproved: true,
+    categorySlug: null,
+  },
+  {
+    id: 4,
+    productId: null,
+    productTitle: 'باديهات واسترتش',
+    reviewerName: 'أم سما',
+    rating: 5,
+    comment: 'ما شاء الله تبارك الله الباديهات تحفة والاسترتش كمان والله خامته أحلى من اللي شوفتها قبل كده.',
+    createdAt: null,
+    isApproved: true,
+    categorySlug: 'scarves',
+  },
+  {
+    id: 5,
+    productId: null,
+    productTitle: 'منتجات العناية',
+    reviewerName: 'عميلة عناية',
+    rating: 5,
+    comment: 'جميل أوي ومفعوله رهيب وبيفرق جداً بجد.',
+    createdAt: null,
+    isApproved: true,
+    categorySlug: 'care',
   },
 ];
 
@@ -448,6 +523,88 @@ export function getCategory(id: string): Category | undefined {
 
 export function getProductReviews(productId: number): Review[] {
   return reviews.filter((r) => r.product_id === productId);
+}
+
+function isValidCustomerReview(review: CustomerReview): boolean {
+  if (!review || typeof review !== 'object') return false;
+
+  const hasSafeDate =
+    review.createdAt === null ||
+    (typeof review.createdAt === 'string' &&
+      review.createdAt.length <= 40 &&
+      Number.isFinite(Date.parse(review.createdAt)));
+  const hasValidProductId =
+    review.productId === null ||
+    (Number.isSafeInteger(review.productId) && review.productId > 0);
+  const hasValidCategory =
+    review.categorySlug === null ||
+    categories.some((category) => category.id === review.categorySlug);
+
+  return (
+    Number.isSafeInteger(review.id) &&
+    review.id > 0 &&
+    hasValidProductId &&
+    hasValidCategory &&
+    typeof review.productTitle === 'string' &&
+    review.productTitle.trim().length > 0 &&
+    review.productTitle.length <= 120 &&
+    typeof review.reviewerName === 'string' &&
+    review.reviewerName.trim().length > 0 &&
+    review.reviewerName.length <= 80 &&
+    typeof review.comment === 'string' &&
+    review.comment.trim().length > 0 &&
+    review.comment.length <= 1200 &&
+    Number.isFinite(review.rating) &&
+    review.rating >= 0 &&
+    review.rating <= 5 &&
+    typeof review.isApproved === 'boolean' &&
+    hasSafeDate
+  );
+}
+
+export function getWeeklyFeaturedReviews(
+  customerReviews: CustomerReview[],
+  limit = 3,
+): CustomerReview[] {
+  const safeLimit = Number.isFinite(limit)
+    ? Math.min(10, Math.max(0, Math.floor(limit)))
+    : 3;
+  if (safeLimit === 0 || !Array.isArray(customerReviews)) return [];
+
+  const eligibleReviews = customerReviews
+    .filter(
+      (review): review is CustomerReview =>
+        isValidCustomerReview(review) &&
+        review.isApproved &&
+        review.rating >= 4.7,
+    )
+    .sort((a, b) => {
+      const ratingOrder = b.rating - a.rating;
+      if (ratingOrder !== 0) return ratingOrder;
+      return (b.createdAt ? Date.parse(b.createdAt) : 0) -
+        (a.createdAt ? Date.parse(a.createdAt) : 0) || a.id - b.id;
+    });
+
+  if (eligibleReviews.length === 0) return [];
+
+  const now = new Date();
+  const weekDate = new Date(
+    Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()),
+  );
+  const weekday = weekDate.getUTCDay() || 7;
+  weekDate.setUTCDate(weekDate.getUTCDate() + 4 - weekday);
+  const weekYear = weekDate.getUTCFullYear();
+  const firstDayOfWeekYear = Date.UTC(weekYear, 0, 1);
+  const weekNumber = Math.ceil(
+    ((weekDate.getTime() - firstDayOfWeekYear) / 86400000 + 1) / 7,
+  );
+  const firstIndex = (weekYear * 53 + weekNumber) % eligibleReviews.length;
+  const count = Math.min(safeLimit, eligibleReviews.length);
+
+  return Array.from(
+    { length: count },
+    (_, index) => eligibleReviews[(firstIndex + index) % eligibleReviews.length],
+  );
 }
 
 export function uniqueSizes(list: Product[]): string[] {

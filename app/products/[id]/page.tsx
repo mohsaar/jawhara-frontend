@@ -26,6 +26,7 @@ import {
 import { useStore } from '@/context/store-context';
 import { FadeInUp, StaggerContainer, StaggerItem } from '@/components/motion-primitives';
 import ProductCard from '@/components/product-card';
+import ProductReviewForm, { type ReviewSubmission } from '@/components/product-review-form';
 
 const accordionIcons = { Truck, RotateCcw, ShieldCheck, Check };
 
@@ -39,6 +40,7 @@ export default function ProductDetailsPage() {
   const [activeImage, setActiveImage] = useState(0);
   const [openAccordion, setOpenAccordion] = useState<string | null>('fabric');
   const [added, setAdded] = useState(false);
+  const [submittedReviews, setSubmittedReviews] = useState<Array<ReviewSubmission & { id: string; date: string }>>([]);
 
   useEffect(() => {
     if (product) {
@@ -46,6 +48,7 @@ export default function ProductDetailsPage() {
       setVariationId(first ? first.id : null);
       setQty(1);
       setActiveImage(0);
+      setSubmittedReviews([]);
     }
   }, [product?.id]);
 
@@ -57,6 +60,29 @@ export default function ProductDetailsPage() {
     () => (product ? getProductReviews(product.id) : []),
     [product?.id]
   );
+  const visibleReviews = [
+    ...productReviews.map((review) => ({
+      id: `existing-${review.id}`,
+      author: review.author,
+      rating: review.rating,
+      comment: review.comment,
+      date: review.date,
+    })),
+    ...submittedReviews.map((review) => ({
+      id: review.id,
+      author: review.reviewerName,
+      rating: review.rating,
+      comment: review.comment,
+      date: review.date,
+    })),
+  ];
+
+  const handleReviewSubmit = (review: ReviewSubmission) => {
+    setSubmittedReviews((current) => [
+      { ...review, id: `local-${Date.now()}-${current.length}`, date: 'الآن' },
+      ...current,
+    ]);
+  };
 
   if (!product) {
     return (
@@ -92,7 +118,7 @@ export default function ProductDetailsPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-5 pb-24 pt-28 lg:px-8">
+    <div className="mx-auto max-w-7xl px-5 pb-20 pt-28 md:pb-0 lg:px-8">
       {/* Breadcrumb */}
       <nav className="mb-8 flex items-center gap-2 text-xs text-muted-foreground">
         <Link href="/" className="hover:text-champagne-dark">
@@ -352,27 +378,28 @@ export default function ProductDetailsPage() {
             تقييمات العميلات
           </h2>
         </FadeInUp>
-        {productReviews.length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
+        {visibleReviews.length === 0 ? (
+          <p className="rounded-2xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground sm:p-10">
             لا توجد تقييمات بعد — كوني أول من يشاركنا رأيها
           </p>
         ) : (
           <StaggerContainer className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {productReviews.map((r) => (
+            {visibleReviews.map((review) => (
               <StaggerItem
-                key={r.id}
+                key={review.id}
                 className="rounded-2xl border border-border bg-card p-5"
               >
-                <div className="mb-3 flex items-center justify-between">
-                  <span className="font-cairo text-sm font-bold text-charcoal">
-                    {r.author}
+                <div className="mb-3 flex items-center justify-between gap-3">
+                  <span className="min-w-0 break-words font-cairo text-sm font-bold text-charcoal">
+                    {review.author}
                   </span>
-                  <span className="flex items-center gap-0.5">
+                  <span className="flex shrink-0 items-center gap-0.5" aria-label={`التقييم ${review.rating} من ٥`}>
                     {[...Array(5)].map((_, i) => (
                       <Star
                         key={i}
+                        aria-hidden="true"
                         className={`h-3.5 w-3.5 ${
-                          i < r.rating
+                          i < review.rating
                             ? 'fill-champagne text-champagne'
                             : 'text-border'
                         }`}
@@ -380,24 +407,30 @@ export default function ProductDetailsPage() {
                     ))}
                   </span>
                 </div>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  {r.comment}
+                <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-muted-foreground">
+                  {review.comment}
                 </p>
-                <p className="mt-3 text-xs text-muted-foreground">{r.date}</p>
+                <p className="mt-3 text-xs text-muted-foreground">{review.date}</p>
               </StaggerItem>
             ))}
           </StaggerContainer>
         )}
+        <div className="mt-6">
+          <ProductReviewForm onSubmit={handleReviewSubmit} />
+        </div>
       </section>
 
       {/* Related */}
       <section className="mt-20">
-        <FadeInUp>
+        <FadeInUp viewport={{ once: true, amount: 'some' }}>
           <h2 className="mb-8 font-cairo text-2xl font-extrabold text-charcoal">
             قد يعجبك أيضاً
           </h2>
         </FadeInUp>
-        <StaggerContainer className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+        <StaggerContainer
+          className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4"
+          viewport={{ once: true, amount: 'some' }}
+        >
           {products
             .filter((p) => p.id !== product.id && p.category_id === product.category_id)
             .slice(0, 4)

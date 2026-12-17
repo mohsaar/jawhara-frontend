@@ -3,26 +3,32 @@
 import { motion, type HTMLMotionProps } from 'framer-motion';
 import Link from 'next/link';
 
-const viewport = { once: true, amount: 0.15 } as const;
+const defaultViewport = { once: true, amount: 'some' } as const;
 
 const FAST_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function FadeInUp({
   children,
   delay = 0,
+  distance = 20,
+  duration = 0.22,
   className,
+  viewport: viewportOptions,
 }: {
   children: React.ReactNode;
   delay?: number;
+  distance?: number;
+  duration?: number;
   className?: string;
+  viewport?: HTMLMotionProps<'div'>['viewport'];
 }) {
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: distance }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={viewport}
-      transition={{ duration: 0.22, delay, ease: FAST_EASE }}
+      viewport={viewportOptions ?? defaultViewport}
+      transition={{ duration, delay, ease: FAST_EASE }}
     >
       {children}
     </motion.div>
@@ -33,17 +39,19 @@ export function StaggerContainer({
   children,
   className,
   stagger = 0.08,
+  viewport: viewportOptions,
 }: {
   children: React.ReactNode;
   className?: string;
   stagger?: number;
+  viewport?: HTMLMotionProps<'div'>['viewport'];
 }) {
   return (
     <motion.div
       className={className}
       initial="hidden"
       whileInView="show"
-      viewport={viewport}
+      viewport={viewportOptions ?? defaultViewport}
       variants={{ hidden: {}, show: { transition: { staggerChildren: stagger } } }}
     >
       {children}
@@ -54,19 +62,23 @@ export function StaggerContainer({
 export function StaggerItem({
   children,
   className,
+  distance = 16,
+  duration = 0.2,
 }: {
   children: React.ReactNode;
   className?: string;
+  distance?: number;
+  duration?: number;
 }) {
   return (
     <motion.div
       className={className}
       variants={{
-        hidden: { opacity: 0, y: 16 },
+        hidden: { opacity: 0, y: distance },
         show: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.2, ease: FAST_EASE },
+          transition: { duration, ease: FAST_EASE },
         },
       }}
     >
