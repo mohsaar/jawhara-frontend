@@ -42,8 +42,8 @@ export default function Home() {
             decoding="async"
             className="h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-l from-charcoal/95 via-charcoal/80 to-charcoal/45" />
-          <div className="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-charcoal/20 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-l from-charcoal/80 via-charcoal/50 to-charcoal/20 md:from-charcoal/95 md:via-charcoal/80 md:to-charcoal/45" />
+          <div className="absolute inset-0 bg-gradient-to-t from-charcoal/60 via-charcoal/15 to-transparent md:from-charcoal/75 md:via-charcoal/20" />
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-5 lg:px-8">
