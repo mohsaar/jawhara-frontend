@@ -81,7 +81,15 @@ function NavbarContent() {
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-5 lg:px-8">
           <Link href="/" aria-label="الجوهرة | Jawhara — الرئيسية" className="flex items-center gap-2.5">
-            <span className={`flex size-9 items-center justify-center rounded-full border font-cairo text-lg font-bold transition-colors duration-300 ${isLight ? 'border-[#9A6B42]/35 bg-[#9A6B42]/10 text-[#9A6B42]' : 'border-white/50 bg-white/10 text-[#FAF8F5]'}`}>ج</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/assets/jawhara-mark.png"
+              alt=""
+              aria-hidden="true"
+              width={306}
+              height={654}
+              className="max-h-9 w-auto object-contain"
+            />
             <span className="flex flex-col leading-tight">
               <span className={`font-cairo text-base font-bold transition-colors duration-300 sm:text-lg ${isLight ? 'text-[#1C1917]' : 'text-[#FAF8F5]'}`}>الجوهرة</span>
               <span className={`text-[10px] tracking-[0.2em] transition-colors duration-300 ${isLight ? 'text-[#9A6B42]' : 'text-[#FAF8F5]/75'}`}>| Jawhara</span>
