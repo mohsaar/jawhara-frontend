@@ -3,7 +3,7 @@
 import { motion, type HTMLMotionProps } from 'framer-motion';
 import Link from 'next/link';
 
-const defaultViewport = { once: true, amount: 0.15 } as const;
+const defaultViewport = { once: true, amount: 'some' } as const;
 
 const FAST_EASE = [0.22, 1, 0.36, 1] as const;
 
