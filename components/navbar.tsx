@@ -4,7 +4,7 @@ import { Suspense, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Heart, Search, ShoppingBag, User, Home, Store, Tags, ClipboardList, X, ArrowLeft } from 'lucide-react';
+import { Heart, Search, ShoppingBag, User, Home, Store, Tags, X, ArrowLeft } from 'lucide-react';
 import { Command } from 'cmdk';
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from '@/components/ui/drawer';
 import { useStore } from '@/context/store-context';
@@ -80,11 +80,11 @@ function NavbarContent() {
         className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur-md ${scrolled || !isHome ? 'py-2.5' : 'py-4'}`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-5 lg:px-8">
-          <Link href="/" aria-label="الجوهرة - الرئيسية" className="flex items-center gap-2.5">
+          <Link href="/" aria-label="الجوهرة | Jawhara — الرئيسية" className="flex items-center gap-2.5">
             <span className={`flex size-9 items-center justify-center rounded-full border font-cairo text-lg font-bold transition-colors duration-300 ${isLight ? 'border-[#9A6B42]/35 bg-[#9A6B42]/10 text-[#9A6B42]' : 'border-white/50 bg-white/10 text-[#FAF8F5]'}`}>ج</span>
             <span className="flex flex-col leading-tight">
               <span className={`font-cairo text-base font-bold transition-colors duration-300 sm:text-lg ${isLight ? 'text-[#1C1917]' : 'text-[#FAF8F5]'}`}>الجوهرة</span>
-              <span className={`text-[10px] tracking-[0.2em] transition-colors duration-300 ${isLight ? 'text-[#9A6B42]' : 'text-[#FAF8F5]/75'}`}>Jawhara</span>
+              <span className={`text-[10px] tracking-[0.2em] transition-colors duration-300 ${isLight ? 'text-[#9A6B42]' : 'text-[#FAF8F5]/75'}`}>| Jawhara</span>
             </span>
           </Link>
 
@@ -105,12 +105,13 @@ function NavbarContent() {
             <button onClick={() => setSearchOpen(true)} aria-label="بحث" className={`rounded-full p-2.5 transition-colors ${utilityClass}`}><Search className="size-5" /></button>
             <Link href="/wishlist" aria-label="المفضلة" className={`relative rounded-full p-2.5 transition-colors ${utilityClass}`}><Heart className="size-5" />{wishlist.length > 0 && <span className="absolute -left-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#9A6B42] px-1 text-[10px] font-bold text-white">{wishlist.length}</span>}</Link>
             <button onClick={openCart} aria-label="سلة التسوق" className={`relative rounded-full p-2.5 transition-colors ${utilityClass}`}><ShoppingBag className="size-5" />{cartCount > 0 && <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} className="absolute -left-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#9A6B42] px-1 text-[10px] font-bold text-white">{cartCount}</motion.span>}</button>
-            <Link href="/login" aria-label="حسابي" className={`rounded-full p-2.5 transition-colors ${utilityClass}`}><User className="size-5" /></Link>
+            <Link href="/account" aria-label="حسابي" className={`rounded-full p-2.5 transition-colors ${utilityClass}`}><User className="size-5" /></Link>
           </div>
 
-          <div className="flex items-center gap-1 md:hidden">
-            <button onClick={() => setSearchOpen(true)} aria-label="بحث" className={`rounded-full p-2.5 ${utilityClass}`}><Search className="size-5" /></button>
-            <button onClick={openCart} aria-label="سلة التسوق" className={`relative rounded-full p-2.5 ${utilityClass}`}><ShoppingBag className="size-5" />{cartCount > 0 && <span className="absolute -left-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#9A6B42] px-1 text-[10px] font-bold text-white">{cartCount}</span>}</button>
+          <div dir="ltr" className="flex shrink-0 items-center gap-2.5 md:hidden">
+            <button onClick={() => setSearchOpen(true)} aria-label="بحث" className={`relative flex h-10 w-10 items-center justify-center rounded-full ${utilityClass}`}><Search className="size-5" /></button>
+            <Link href="/account" aria-label="حسابي" className={`flex h-10 w-10 items-center justify-center rounded-full ${utilityClass}`}><User className="size-5" /></Link>
+            <button onClick={openCart} aria-label="سلة التسوق" className={`relative flex h-10 w-10 items-center justify-center rounded-full ${utilityClass}`}><ShoppingBag className="size-5" />{cartCount > 0 && <span className="absolute -left-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#9A6B42] px-1 text-[10px] font-bold text-white">{cartCount}</span>}</button>
           </div>
         </div>
       </motion.header>
@@ -121,8 +122,7 @@ function NavbarContent() {
             { label: 'الرئيسية', href: '/', icon: Home },
             { label: 'المتجر', href: '/shop', icon: Store },
             { label: 'التصنيفات', href: '/shop?category=accessories', icon: Tags },
-            { label: 'المفضلة', href: '/wishlist', icon: Heart },
-            { label: 'طلباتي', href: '/orders', icon: ClipboardList },
+            { label: 'حسابي', href: '/account', icon: User },
           ].map((item) => {
             const active = isActive(item.href);
             const className = `relative flex min-h-12 w-full flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-medium transition-colors ${active ? 'font-bold text-[#9A6B42]' : 'text-[#57534E]'}`;
